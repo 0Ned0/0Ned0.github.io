@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage chez ANETSYS&nbsp;: un outil de recrutement avec matching par IA | Eden Lorenzo</title>
+<meta name="description" content="Stage de BUT2 chez ANETSYS&nbsp;: reprise du logiciel open source ReqCore et développement d’un matching par IA, mis en service dans l’entreprise.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/realisations/stage-anetsys.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/realisations/stage-anetsys.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../assets/css/charte.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Fermer">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="../parcours.html">Parcours &amp; CV</a></li>
+        <li><a href="../realisations/" aria-current="true">Réalisations</a></li>
+        <li><a href="../stage/analyse.html">Stage</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../en/realisations/stage-anetsys.html" hreflang="en" lang="en" aria-label="English version of this page">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../realisations/">Réalisations</a></li><li aria-current="page">Stage chez ANETSYS</li></ol></nav>
+    <p class="tete__meta"><span class="semestre">S4</span> <span class="mono">juillet → août 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">Stage chez ANETSYS&nbsp;: un outil de recrutement avec matching par IA</h1>
+    <p class="tete__chapeau">Reprendre un logiciel open source de suivi des candidatures, ReqCore, pour l’adapter aux besoins de recrutement de l’entreprise et y ajouter une aide à la sélection par IA.</p>
+    <dl class="fiche"><div><dt>Type</dt><dd>stage de fin de BUT2, 7 semaines</dd></div><div><dt>Poste</dt><dd>«&nbsp;Développeur IA&nbsp;», seul développeur du projet</dd></div><div><dt>Entreprise</dt><dd>ANETSYS, Bezannes, près de Reims</dd></div><div><dt>Période</dt><dd>juillet → août 2026</dd></div><div><dt>Technologies</dt><dd>Nuxt 4 (Vue 3), PostgreSQL, Drizzle, stockage S3 (MinIO), Docker Compose, API d’IA générative, Postman</dd></div></dl>
+  </div>
+</header>
+<section class="bloc" id="contexte" aria-labelledby="t-contexte">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contexte">Contexte</h2>
+    <div>
+      <div class="prose">
+        <p>ANETSYS est une entreprise de services numériques spécialisée en cybersécurité, à Bezannes, près de Reims. Ma mission&nbsp;: reprendre un logiciel open source de suivi des candidatures (ATS), <strong>ReqCore</strong>, pour l’adapter aux besoins de recrutement de l’entreprise, et y ajouter une <strong>aide à la sélection par IA</strong>.</p>
+        <p>J’étais le seul développeur du projet, avec des points réguliers avec mon maître de stage.</p>
+        <h3>Les contraintes</h3>
+        <ul>
+          <li>reprendre un code existant que je ne connaissais pas,</li>
+          <li>un poste de travail sans droits d’administrateur,</li>
+          <li>des temps de compilation longs,</li>
+          <li>des données personnelles de candidats&nbsp;: RGPD et confidentialité.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="methode" aria-labelledby="t-methode">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-methode">Ma méthode</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li><strong>Auditer le code existant</strong> avant toute modification&nbsp;: structure, dépendances, points faibles.</li>
+          <li><strong>Git</strong> avec une branche par fonctionnalité, des tests de non-régression après chaque modification, et un retour à un commit antérieur en cas de régression.</li>
+          <li>Un <strong>tableau Kanban</strong> pour suivre les tâches, et des <strong>présentations de l’avancement</strong> au maître de stage à intervalles réguliers.</li>
+          <li>Des <strong>diagrammes UML</strong> pour comparer les solutions envisagées.</li>
+          <li>L’IA (Codex) pour trouver des pistes quand je butais sur un problème, avec une vérification par les tests.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="realise" aria-labelledby="t-realise">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-realise">Ce que j’ai réalisé</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li><strong>Le matching par IA</strong>, de bout en bout (base de données, API et interfaces)&nbsp;: des réglages par offre (modèle, seuil de pertinence, critères pondérés), l’évaluation de tout le vivier de candidats, et la mise en avant de ceux qui ont réellement postulé.</li>
+          <li>Des <strong>scripts d’import</strong> des candidatures existantes et de migration des données.</li>
+          <li>La <strong>mise en service</strong>&nbsp;: l’application est déployée et l’entreprise l’utilise pour ses recrutements.</li>
+          <li>Une <strong>étude de faisabilité qui a orienté une décision</strong>&nbsp;: en étudiant les conditions publiques d’Indeed, j’ai montré que rediriger les candidats vers un site externe impose de sponsoriser chaque offre, de l’ordre de 150 à 300 € par offre et par mois selon le poste (tarif public). Le projet a été recentré sur l’outil seul.</li>
+        </ul>
+        <p>Une première solution reposant sur des services externes payants a été proposée, puis écartée faute de rentabilité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="traces" aria-labelledby="t-traces">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-traces">Traces commentées</h2>
+    <div>
+      <div class="encadre"><strong>Projet confidentiel</strong>Les captures de l’application ne sont pas publiées. Démonstration possible sur demande. Les schémas ci-dessous sont génériques.</div>
+      <div class="traces" style="margin-top:2.5rem">
+        <figure class="trace">
+          <div class="schema">
+  <div class="schema__etage"><div class="noeud">Navigateur</div></div>
+  <div class="schema__etage"><div class="noeud noeud--cle">Application Nuxt 4<small>interfaces et API</small></div></div>
+  <div class="schema__etage">
+    <div class="noeud">PostgreSQL<small>base de données</small></div>
+    <div class="noeud">Stockage de fichiers<small>compatible S3 (MinIO)</small></div>
+    <div class="noeud noeud--externe">API d’IA générative<small>évaluation des candidatures</small></div>
+  </div>
+  <p class="schema__legende"><span class="cle">brique que j’ai fait évoluer</span><span class="pointille">service externe</span></p>
+</div>
+          <figcaption class="trace__legende"><p class="trace__titre">Schéma 1&nbsp;: l’architecture applicative, en version générique</p><p>L’application Nuxt 4 porte les interfaces et l’API. Elle s’appuie sur PostgreSQL et sur un stockage de fichiers compatible S3, et appelle une API d’IA générative pour évaluer les candidatures. Le schéma s’arrête volontairement aux briques applicatives.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Choisir et implémenter les architectures adaptées">AC31.01</abbr> <abbr class="ac" title="Faire évoluer une application existante">AC31.02</abbr></p></figcaption>
+        </figure>
+        <figure class="trace">
+          <div class="schema">
+  <ol class="flux">
+    <li><div class="noeud">Offre d’emploi</div></li>
+    <li><div class="noeud noeud--cle">Réglages par offre<small>modèle, seuil de pertinence, critères pondérés</small></div></li>
+    <li><div class="noeud">Évaluation de tout le vivier de candidats</div></li>
+    <li><div class="noeud">Classement</div></li>
+    <li><div class="noeud noeud--cle">Mise en avant<small>des candidats qui ont postulé</small></div></li>
+  </ol>
+</div>
+          <figcaption class="trace__legende"><p class="trace__titre">Schéma 2&nbsp;: le fonctionnement du matching</p><p>Pour chaque offre, le recruteur règle le modèle, un seuil de pertinence et des critères pondérés (par exemple les compétences clés ou l’expérience pertinente). Tout le vivier est évalué, pas seulement les candidatures reçues, puis les candidats qui ont postulé sont mis en avant dans le classement.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Faire évoluer une application existante">AC31.02</abbr> <abbr class="ac" title="Intégrer des solutions dans un environnement de production">AC31.03</abbr></p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="competences" aria-labelledby="t-competences">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-competences">Compétences développées</h2>
+    <div>
+<ul class="liste-ac"><li><abbr class="ac" title="Faire évoluer une application existante">AC31.02</abbr><div><strong>Faire évoluer une application existante</strong><p>Reprise d’un logiciel open source inconnu, audit, puis ajout d’une fonctionnalité complète.</p></div></li><li><abbr class="ac" title="Choisir et implémenter les architectures adaptées">AC31.01</abbr><div><strong>Choisir et implémenter les architectures adaptées</strong><p>Choix techniques et modélisation UML pour comparer les solutions envisagées.</p></div></li><li><abbr class="ac" title="Intégrer des solutions dans un environnement de production">AC31.03</abbr><div><strong>Intégrer des solutions dans un environnement de production</strong><p>Application mise en service et utilisée par l’entreprise.</p></div></li><li><abbr class="ac" title="Rendre compte de son activité professionnelle">AC26.04</abbr><div><strong>Rendre compte de son activité professionnelle</strong><p>Présentations régulières de l’avancement, dont l’étude de coût qui a orienté la décision.</p></div></li></ul><p class="ce-ligne">Composantes essentielles mobilisées&nbsp;: <abbr class="ac" title="en respectant les besoins décrits par le client">CE1.01</abbr> <abbr class="ac" title="en choisissant les ressources techniques appropriées">CE1.06</abbr> <abbr class="ac" title="en respectant les réglementations sur la vie privée et la protection des données personnelles">CE4.01</abbr></p>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="retiens" aria-labelledby="t-retiens">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-retiens">Ce que j’en retiens</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li>comprendre son environnement avant d’agir&nbsp;: on n’audite (et on ne sécurise) bien que ce qu’on a compris,</li>
+          <li>concilier sécurité et fluidité&nbsp;: le moindre privilège est indispensable, mais des droits concentrés sur une seule personne ralentissent tout le monde,</li>
+          <li>rendre compte régulièrement, c’est ce qui permet d’obtenir des décisions.</li>
+        </ul>
+        <p><a href="../stage/analyse.html">Lire l’analyse complète de mon expérience en entreprise</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="suite" aria-label="Autres réalisations">
+  <div class="suite__grille">
+    <a class="suite__lien suite__lien--precedent" href="../realisations/homelab-proxmox.html" rel="prev"><span class="suite__sens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Réalisation précédente</span><span class="suite__titre">Homelab&nbsp;: un vieux portable devenu serveur</span></a>
+    <a class="suite__lien suite__lien--suivant" href="../realisations/sae-crypto.html" rel="next"><span class="suite__sens">Réalisation suivante <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="suite__titre">SAÉ Crypto&nbsp;: enchères électroniques chiffrées</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Me contacter</h2>
+    <p class="pied__intro">Pour une alternance, une poursuite d’études ou une question sur un projet.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">Voir mon CV<span class="visuellement-cache"> (PDF, nouvel onglet)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Revenir en haut de la page">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

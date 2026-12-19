@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden Lorenzo, Computer Science student (cybersecurity and infrastructure)</title>
+<meta name="description" content="Portfolio of Eden Lorenzo, third-year Computer Science BUT student (DACS track) at the IUT de Montpellier-Sète: projects, skills, background and CV.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../assets/css/charte.css">
+<link rel="stylesheet" href="../assets/css/hero.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+<script>
+  /* Intro jouée une seule fois par visite, jamais si l'utilisateur réduit les animations. */
+  (function () {
+    var d = document.documentElement, cle = 'intro-vue';
+    var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var forcer = /[?&]intro\b/.test(location.search);
+    var langue = d.classList.contains('langue-arrivee'); /* on arrive d'un changement de langue */
+    try { if (!reduit && !langue && (forcer || !sessionStorage.getItem(cle))) d.classList.add('intro'); } catch (e) {}
+    setTimeout(function () { d.classList.remove('intro'); }, 4500); /* filet de sécurité */
+  })();
+</script>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="./">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Close">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="./" aria-current="page">Home</a></li>
+        <li><a href="a-propos.html">About</a></li>
+        <li><a href="parcours.html">Background &amp; CV</a></li>
+        <li><a href="realisations/">Projects</a></li>
+        <li><a href="stage/analyse.html">Internship</a></li>
+        <li><a href="competences.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../" hreflang="fr" lang="fr" aria-label="Version française de cette page">FR</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="portes" aria-hidden="true">
+  <div class="porte porte--g"><span class="sceau">Eden Lorenzo’s portfolio</span></div>
+  <div class="porte porte--d"><span class="sceau">Eden Lorenzo’s portfolio</span></div>
+</div>
+<section class="hero-a" data-theme="sombre" data-cle="intro-vue" aria-labelledby="titre-nom">
+  <canvas class="nuage" data-src="../assets/img/portrait-detoure.webp" role="img" aria-label="Portrait of Eden Lorenzo drawn as a point cloud"></canvas>
+  <img class="hero-a__photo" src="../assets/img/portrait-detoure.webp" alt="" width="657" height="690">
+  <div class="hero-a__scene">
+    <ul class="hero-a__etiquettes" aria-label="Technologies from my projects">
+      <li style="--x:30%; --y:3%;" class="optionnel" data-profondeur="0.9"><span class="etiquette__rot" style="--r:-2deg"><a class="etiquette etiquette--claire" href="realisations/sae-crypto.html">Damgård-Jurik</a></span></li>
+      <li style="--x:74%; --y:9%;" class="optionnel" data-profondeur="1.5"><span class="etiquette__rot" style="--r:4deg"><a class="etiquette" href="realisations/sae-g3-sso.html">OpenLDAP + SSO</a></span></li>
+      <li style="--x:9%; --y:31%; --mx:3%; --my:30%;" data-profondeur="1.2"><span class="etiquette__rot" style="--r:-6deg"><a class="etiquette" href="realisations/homelab-proxmox.html">Proxmox VE</a></span></li>
+      <li style="--x:2%; --y:61%;" class="optionnel" data-profondeur="1.7"><span class="etiquette__rot" style="--r:3deg"><a class="etiquette etiquette--claire" href="realisations/sae-g3-sso.html">docker compose up -d</a></span></li>
+      <li style="--x:55%; --y:82%; --mx:50%; --my:52%;" data-profondeur="1.3"><span class="etiquette__rot" style="--r:-4deg"><a class="etiquette" href="realisations/stage-anetsys.html">Nuxt 4</a></span></li>
+    </ul>
+  </div>
+  <div class="conteneur hero-a__texte">
+    <div class="hero-a__colonne">
+      <h1 class="hero-a__nom" id="titre-nom"><span class="ligne"><span class="ligne__in">Eden</span></span> <span class="ligne"><span class="ligne__in">Lorenzo</span></span></h1>
+      <p class="hero-a__role apparait">Third-year student in the Bachelor of Technology (BUT) in Computer Science at the IUT de Montpellier-Sète, track “Deployment of communicating and secure applications” (DACS).</p>
+      <p class="hero-a__pitch apparait">Cybersecurity and infrastructure: I am preparing further studies, ideally as a work-study student.</p>
+      <div class="actions apparait">
+        <a class="btn btn--signal" href="#realisations">See my projects</a>
+        <a class="btn btn--contour" href="../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">View my CV<span class="visuellement-cache"> (PDF, opens in a new tab)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section message" aria-labelledby="titre-message">
+  <div class="conteneur message__grille">
+    <h2 class="message__titre" id="titre-message">My plan after the BUT</h2>
+    <div>
+      <p class="message__enonce" data-reveal="lignes">I want to pursue further studies in cybersecurity and infrastructure, ideally as a work-study student. I know how to understand an existing system before changing it, then evolve it and deploy it reliably, as shown by my internship at ANETSYS (the ReqCore recruitment tool) and my Proxmox virtualisation server.</p>
+      <p class="message__suite" data-reveal="bloc"><a class="lien-fleche" href="a-propos.html">Read my full introduction</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section atouts" aria-labelledby="titre-atouts">
+  <div class="conteneur">
+    <h2 class="section__titre" id="titre-atouts" data-reveal="lignes">Three strengths, each with its proof</h2>
+    <div class="atouts__liste">
+      <article class="atout" data-reveal="bloc">
+        <h3 class="atout__titre">Perseverance</h3>
+        <p class="atout__texte">During my internship, I was the only developer on ReqCore, with a technology I was discovering (Nuxt 4) and builds that took several minutes. I audited the code, then delivered the AI matching feature end to end.</p>
+        <p class="atout__preuve">Proof: <a href="realisations/stage-anetsys.html">my internship at ANETSYS</a></p>
+      </article>
+      <article class="atout" data-reveal="bloc">
+        <h3 class="atout__titre">Organisation, with AI as a tool</h3>
+        <p class="atout__texte">I break work into small tasks and keep a dated project log and a decision record. AI helps me structure my work and find a way forward when I’m stuck on a problem. I always check what it produces.</p>
+        <p class="atout__preuve">Proof: <a href="realisations/sae-g3-sso.html">the log and the 41 security tests of the SAÉ G3</a></p>
+      </article>
+      <article class="atout" data-reveal="bloc">
+        <h3 class="atout__titre">Understanding before acting</h3>
+        <p class="atout__texte">During my internship, I costed redirecting candidates from Indeed (€150 to €300 per job ad per month, public rate): the project was refocused on the tool. In the SAÉ G3, I listed the weaknesses of the previous architecture before migrating it.</p>
+        <p class="atout__preuve">Proof: <a href="stage/analyse.html">my internship analysis</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section realisations" id="realisations" aria-labelledby="titre-realisations">
+  <div class="conteneur">
+    <h2 class="section__titre" id="titre-realisations" data-reveal="lignes">Four projects since semester 4</h2>
+    <p class="section__intro" data-reveal="bloc">From most recent to oldest. Each page gives the dated context, the curriculum skills developed and commented evidence that proves them.</p>
+    <div class="realisations__grille">
+      <article class="carte" data-reveal="gravite">
+        <div class="carte__ressort">
+          <figure class="carte__visuel">
+            <img src="../assets/img/g3-portail.webp" width="1200" height="584" loading="lazy" alt="The SAÉ G3 “My applications” portal seen by an administrator: directory, files, email and GitLab.">
+          </figure>
+          <p class="carte__meta"><span class="semestre semestre--but3">S5, BUT3</span> <span class="mono">Sept. → Dec. 2026</span></p>
+          <h3 class="carte__titre"><a href="realisations/sae-g3-sso.html">SAÉ G3: a central directory and single sign-on for a small company</a></h3>
+          <p class="carte__resume">In a team of three: files, Git forge and email behind a single OpenLDAP account and single sign-on (authentik), deployed with one Docker Compose command. 41 security tests documented and passed.</p>
+          <ul class="carte__ac" aria-label="Skills developed"><li><abbr title="Configure a server and network services at an advanced level">AC33.02</abbr></li><li><abbr title="Apply a security policy at infrastructure level">AC33.03</abbr></li><li><abbr title="Support IT project management">AC36.04</abbr></li></ul>
+        </div>
+      </article>
+      <article class="carte" data-reveal="gravite">
+        <div class="carte__ressort">
+          <figure class="carte__visuel">
+            <img src="../assets/img/proxmox.webp" width="1200" height="543" loading="lazy" alt="Proxmox VE dashboard of the server: the Linux Mint virtual machine running (addresses blurred).">
+          </figure>
+          <p class="carte__meta"><span class="semestre">S4 → S5</span> <span class="mono">Apr. 2026, then Nov. → Dec. 2026</span></p>
+          <h3 class="carte__titre"><a href="realisations/homelab-proxmox.html">Homelab: an old laptop turned into a virtualisation server</a></h3>
+          <p class="carte__resume">Personal project. Proxmox VE on a 16 GB laptop: a Linux Mint virtual machine displayed on the TV through PCIe passthrough of the graphics chip, and a base for hosting containerised services.</p>
+          <ul class="carte__ac" aria-label="Skills developed"><li><abbr title="Configure a server and network services at an advanced level">AC33.02</abbr></li><li><abbr title="Apply a security policy at infrastructure level">AC33.03</abbr></li><li><abbr title="Deploy and maintain an organisation’s network according to its needs">AC33.04</abbr></li></ul>
+        </div>
+      </article>
+      <article class="carte" data-reveal="gravite">
+        <div class="carte__ressort">
+          <figure class="carte__visuel">
+            <svg viewBox="0 0 480 300" role="img" aria-label="Generic diagram: the browser calls the Nuxt 4 application, linked to a PostgreSQL database, S3 file storage and an AI API.">
+              <g fill="none" stroke="#a9b1b5" stroke-width="1.5">
+                <path d="M120 150 H164"/>
+                <path d="M300 150 H322 V62 H344"/>
+                <path d="M300 150 H344"/>
+                <path d="M322 150 V238 H344" stroke-dasharray="4 4"/>
+                <rect x="24" y="128" width="96" height="44" rx="4"/>
+                <rect x="344" y="40" width="112" height="44" rx="4"/>
+                <rect x="344" y="128" width="112" height="44" rx="4"/>
+                <rect x="344" y="216" width="112" height="44" rx="4" stroke-dasharray="4 4"/>
+              </g>
+              <rect x="164" y="112" width="136" height="76" rx="4" fill="#323a3f" stroke="#f2b705" stroke-width="2"/>
+              <g font-family="Martian Mono, monospace" font-size="11" fill="#e3e6e2" text-anchor="middle">
+                <text x="72" y="154">Browser</text>
+                <text x="232" y="146">Nuxt 4</text>
+                <text x="232" y="164">application</text>
+                <text x="400" y="66">PostgreSQL</text>
+                <text x="400" y="154">S3 storage</text>
+                <text x="400" y="242">AI API</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="carte__meta"><span class="semestre">S4</span> <span class="mono">July → August 2026</span></p>
+          <h3 class="carte__titre"><a href="realisations/stage-anetsys.html">Internship at ANETSYS: a recruitment tool with AI matching</a></h3>
+          <p class="carte__resume">As the only developer, I took over the open-source software ReqCore (Nuxt 4, PostgreSQL), adapted it to the company’s needs and added AI-assisted candidate selection. The application is in service: the company uses it for its recruitment.</p>
+          <ul class="carte__ac" aria-label="Skills developed"><li><abbr title="Choose and implement suitable architectures">AC31.01</abbr></li><li><abbr title="Evolve an existing application">AC31.02</abbr></li><li><abbr title="Integrate solutions into a production environment">AC31.03</abbr></li></ul>
+        </div>
+      </article>
+      <article class="carte" data-reveal="gravite">
+        <div class="carte__ressort">
+          <figure class="carte__visuel carte__visuel--clair">
+            <img src="../assets/img/crypto-protocole.webp" width="900" height="910" loading="lazy" alt="Sequence diagram of the modified auction protocol, between the bidder, the server and the authority (in French).">
+          </figure>
+          <p class="carte__meta"><span class="semestre">S4</span> <span class="mono">Feb. → Mar. 2026</span></p>
+          <h3 class="carte__titre"><a href="realisations/sae-crypto.html">SAÉ Crypto: encrypted electronic auctions</a></h3>
+          <p class="carte__resume">In a team of four, securing a Java client-server application with Damgård-Jurik homomorphic encryption. I programmed the check that prevents the winner from changing their price after the auction closes.</p>
+          <ul class="carte__ac" aria-label="Skills developed"><li><abbr title="Understand the stakes and means of securing data and code">AC22.03</abbr></li><li><abbr title="Design and develop communicating applications">AC23.01</abbr></li><li><abbr title="Evolve an existing application">AC31.02</abbr></li></ul>
+        </div>
+      </article>
+    </div>
+    <p class="realisations__note" data-reveal="bloc">My other projects, with dates, are listed at the bottom of the <a href="realisations/#autres-projets">Projects</a> page.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Get in touch</h2>
+    <p class="pied__intro">For a work-study position, further studies or a question about a project.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">View my CV<span class="visuellement-cache"> (PDF, opens in a new tab)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Back to top">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<button class="passer" type="button">Skip intro <kbd>Esc</kbd></button>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/hero.js"></script>
+</body>
+</html>

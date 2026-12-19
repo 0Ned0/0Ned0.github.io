@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAÉ Crypto&nbsp;: des enchères électroniques chiffrées | Eden Lorenzo</title>
+<meta name="description" content="SAÉ de BUT2&nbsp;: enchères électroniques chiffrées avec Damgård-Jurik, vérification qui empêche le gagnant de modifier son prix.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/realisations/sae-crypto.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/realisations/sae-crypto.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../assets/css/charte.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Fermer">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="../parcours.html">Parcours &amp; CV</a></li>
+        <li><a href="../realisations/" aria-current="true">Réalisations</a></li>
+        <li><a href="../stage/analyse.html">Stage</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../en/realisations/sae-crypto.html" hreflang="en" lang="en" aria-label="English version of this page">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../realisations/">Réalisations</a></li><li aria-current="page">SAÉ Crypto</li></ol></nav>
+    <p class="tete__meta"><span class="semestre">S4</span> <span class="mono">févr. → mars 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">SAÉ Crypto&nbsp;: des enchères électroniques chiffrées</h1>
+    <p class="tete__chapeau">Améliorer et sécuriser une application Java client-serveur d’enchères, en chiffrant les mises avec Damgård-Jurik, un chiffrement homomorphe.</p>
+    <dl class="fiche"><div><dt>Type</dt><dd>SAÉ S4.B.01 «&nbsp;Déployer et sécuriser des services dans un réseau&nbsp;», BUT2</dd></div><div><dt>Période</dt><dd>février → mars 2026, S4</dd></div><div><dt>Équipe</dt><dd>Thomas Baert, Nathan Trioleyre, Théo Fuchs et moi</dd></div><div><dt>Ma part</dt><dd>la manifestation du vainqueur (vérification du chiffré), le réseau et la base de données, l’interface, l’intégration continue</dd></div><div><dt>Technologies</dt><dd>Java, JavaFX, Quartz, Oracle (JDBC), Damgård-Jurik, RSA, Docker, GitLab CI</dd></div></dl>
+  </div>
+</header>
+<section class="bloc" id="contexte" aria-labelledby="t-contexte">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contexte">Contexte</h2>
+    <div>
+      <div class="prose">
+        <p>Cette SAÉ termine le projet d’application d’enchères sécurisée commencé en septembre 2025, avec la même équipe. Il fallait y <strong>remplacer le chiffrement RSA des mises par Damgård-Jurik</strong>, un chiffrement homomorphe, tandis que RSA et SHA-256 restent pour l’authentification des messages.</p>
+        <p>La commande du client&nbsp;: améliorer et sécuriser cette application Java client-serveur d’enchères électroniques. Restructurer le code, écrire des tests unitaires et d’intégration, refaire l’interface, changer le chiffrement des mises et déployer avec Docker.</p>
+        <p>Le projet s’est organisé en deux sprints et une revue finale, avec un rendu individuel des contributions et une évaluation croisée en pourcentage.</p>
+        <h3>L’architecture</h3>
+        <p>Un client JavaFX dialogue avec le serveur (Quartz pour les sessions d’enchères, un Repository générique, Oracle via JDBC) et avec une Autorité. Damgård-Jurik assure la confidentialité des mises, RSA et SHA-256 l’authentification des messages. Une image Docker est publiée par un pipeline GitLab CI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="contribution" aria-labelledby="t-contribution">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contribution">Ma contribution</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li><strong>La manifestation du vainqueur</strong>&nbsp;: côté client, j’enregistre le prix en clair et l’aléa utilisé pour le chiffrer, côté serveur (<code>ManifestationVainqueur.java</code>), je recalcule le chiffré pour vérifier qu’il correspond à l’offre d’origine. <strong>Le gagnant ne peut pas modifier son prix après la clôture.</strong> J’ai mis à jour la bibliothèque <code>sae_crypto</code> en conséquence.</li>
+          <li><strong>Réseau et base de données</strong>&nbsp;: passage en <code>BigInteger</code> du prix maximal et du nombre maximal d’enchérisseurs, et deux nouvelles méthodes (<code>GetEncheresRejointes</code>, <code>GetNombreEncherisseurs</code>).</li>
+          <li><strong>Interface</strong>&nbsp;: grille de trois offres par ligne, centrage, recherche globale sur toute la base.</li>
+          <li><strong>Intégration continue</strong>&nbsp;: un <code>.gitlab-ci.yml</code> qui reconstruit l’image Docker à chaque mise à jour de la branche de développement.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="traces" aria-labelledby="t-traces">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-traces">Traces commentées</h2>
+    <div>
+      <div class="traces">
+        <figure class="trace">
+  <a class="trace__visuel trace__visuel--clair" href="../assets/img/crypto-protocole.webp" aria-label="Agrandir&nbsp;: Le protocole d’enchère modifié"><img src="../assets/img/crypto-protocole.webp" width="900" height="910" loading="lazy" alt="Diagramme de séquence du protocole d’enchère modifié&nbsp;: échanges entre l’enchérisseur, le serveur et l’autorité, jusqu’à la manifestation du vainqueur."></a>
+  <figcaption class="trace__legende"><p class="trace__titre">Le protocole d’enchère modifié</p><p>Les échanges entre l’enchérisseur, le serveur et l’autorité. Les mises restent chiffrées pendant toute l’enchère, et à la fin, le gagnant se manifeste avec son prix et l’aléa, que le serveur vérifie.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Comprendre les enjeux et moyens de sécurisation des données et du code">AC22.03</abbr> <abbr class="ac" title="Concevoir et développer des applications communicantes">AC23.01</abbr></p></figcaption>
+</figure>
+        <figure class="trace">
+          <div class="code">
+            <div class="code__entete"><span>ManifestationVainqueur.java</span><span>lignes 83 à 108</span></div>
+            <pre tabindex="0" aria-label="Extrait de code Java, lignes 83 à 108"><code><span class="l cle" data-n="83">if (alea != null) {</span><span class="l" data-n="84">    OffreEnchereRepository offreEnchereRepository = new OffreEnchereRepository(OffreEnchere::new);</span><span class="l cle" data-n="85">    OffreEnchere offre = offreEnchereRepository.getOffreParSessionEtClient(idEnchere, idClient);</span><span class="l" data-n="86">    if (offre != null) {</span><span class="l" data-n="87">        try {</span><span class="l" data-n="88">            String serverKeysStr = new String(Files.readAllBytes(Paths.get(<span class="str">"keys/server_encryption.json"</span>)));</span><span class="l" data-n="89">            PaireCles paireClesAutorite = FormatteurClesDJ.parsePaireClesDJ(serverKeysStr);</span><span class="l" data-n="90">            Chiffreur chiffreur = new Chiffreur(GenerateurClesDemarrage.B, GenerateurClesDemarrage.V);</span><span class="l cle" data-n="91">            byte[] montantChiffreSimuleBytes = chiffreur.chiffrer(prixFinal.toByteArray(), alea, paireClesAutorite);</span><span class="l" data-n="92">            BigInteger montantChiffreSimule = new BigInteger(1, montantChiffreSimuleBytes);</span><span class="l" data-n="93">            BigInteger montantChiffreOrigine = new BigInteger(offre.getMontantChiffre());</span><span class="l" data-n="94"></span><span class="l cle" data-n="95">            if (!montantChiffreSimule.equals(montantChiffreOrigine)) {</span><span class="l cle" data-n="96">                Log.log(<span class="str">"Tentative de fraude ! Le prix manifesté ne correspond pas à l'offre chiffrée initiale."</span>);</span><span class="l cle" data-n="97">                return renvoyerErreur(<span class="str">"Le prix final et l'aléa ne correspondent pas au chiffrement initial."</span>);</span><span class="l" data-n="98">            }</span><span class="l" data-n="99">        } catch (Exception e) {</span><span class="l" data-n="100">            Log.log(<span class="str">"Erreur lors de la vérification de l'aléa : "</span> + e.getMessage());</span><span class="l" data-n="101">            return renvoyerErreur(<span class="str">"Erreur interne lors de la vérification."</span>);</span><span class="l" data-n="102">        }</span><span class="l" data-n="103">    } else {</span><span class="l" data-n="104">        return renvoyerErreur(<span class="str">"Aucune offre trouvée pour ce client pour cette enchère."</span>);</span><span class="l" data-n="105">    }</span><span class="l" data-n="106">} else {</span><span class="l cle" data-n="107">    return renvoyerErreur(<span class="str">"L'aléa est manquant pour vérifier l'intégrité de l'enchère."</span>);</span><span class="l" data-n="108">}</span></code></pre>
+          </div>
+          <figcaption class="trace__legende">
+            <p class="trace__titre">La vérification qui empêche le gagnant de tricher</p>
+            <ul class="notes-code">
+              <li><span class="lignes">l. 83 et 107</span><span>Sans l’aléa utilisé au moment de chiffrer la mise, la victoire est refusée.</span></li>
+              <li><span class="lignes">l. 85</span><span>Le serveur récupère l’offre chiffrée envoyée par ce client pendant l’enchère.</span></li>
+              <li><span class="lignes">l. 91</span><span>Il rechiffre le prix annoncé avec le même aléa et les mêmes clés.</span></li>
+              <li><span class="lignes">l. 95 à 97</span><span>Si le résultat diffère du chiffré d’origine, le prix a été modifié&nbsp;: la tentative est journalisée et refusée.</span></li>
+            </ul>
+            <p style="margin-top:1rem">Damgård-Jurik est un chiffrement probabiliste&nbsp;: le même prix, chiffré avec le même aléa, donne exactement le même chiffré. Le gagnant peut donc prouver son prix sans que le serveur ait besoin de déchiffrer les autres mises, mais il ne peut pas en annoncer un autre.</p>
+            <p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Comprendre les enjeux et moyens de sécurisation des données et du code">AC22.03</abbr></p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="competences" aria-labelledby="t-competences">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-competences">Compétences développées</h2>
+    <div>
+<ul class="liste-ac"><li><abbr class="ac" title="Comprendre les enjeux et moyens de sécurisation des données et du code">AC22.03</abbr><div><strong>Comprendre les enjeux et moyens de sécurisation des données et du code</strong><p>Intégrité des mises garantie par le recalcul du chiffré à la manifestation du vainqueur.</p></div></li><li><abbr class="ac" title="Concevoir et développer des applications communicantes">AC23.01</abbr><div><strong>Concevoir et développer des applications communicantes</strong><p>Échanges client-serveur-autorité d’une application communicante, en Java.</p></div></li><li><abbr class="ac" title="Faire évoluer une application existante">AC31.02</abbr><div><strong>Faire évoluer une application existante</strong><p>Évolution d’une application existante&nbsp;: nouveau chiffrement, base de données, interface.</p></div></li><li><abbr class="ac" title="Créer des processus de traitement automatisé">AC33.01</abbr><div><strong>Créer des processus de traitement automatisé</strong><p>Pipeline GitLab CI qui reconstruit l’image Docker à chaque mise à jour.</p></div></li></ul><p class="ce-ligne">Composantes essentielles mobilisées&nbsp;: <abbr class="ac" title="en appliquant les principes algorithmiques">CE1.03</abbr> <abbr class="ac" title="en sécurisant le système d’information">CE3.01</abbr> <abbr class="ac" title="en inscrivant sa démarche au sein d’une équipe pluridisciplinaire">CE6.01</abbr></p>
+      <div class="encadre" style="margin-top:2rem"><strong>Le code</strong>Il sera publié après vérification qu’il ne contient aucun secret (clés, mots de passe de la base).</div>
+    </div>
+  </div>
+</section>
+
+<nav class="suite" aria-label="Autres réalisations">
+  <div class="suite__grille">
+    <a class="suite__lien suite__lien--precedent" href="../realisations/stage-anetsys.html" rel="prev"><span class="suite__sens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Réalisation précédente</span><span class="suite__titre">Stage chez ANETSYS&nbsp;: matching par IA</span></a>
+    <a class="suite__lien suite__lien--suivant" href="../realisations/sae-g3-sso.html" rel="next"><span class="suite__sens">Réalisation suivante <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="suite__titre">SAÉ G3&nbsp;: annuaire central et connexion unique</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Me contacter</h2>
+    <p class="pied__intro">Pour une alternance, une poursuite d’études ou une question sur un projet.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">Voir mon CV<span class="visuellement-cache"> (PDF, nouvel onglet)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Revenir en haut de la page">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

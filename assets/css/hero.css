@@ -1,0 +1,142 @@
+/* Variante A « Scan » : scène anthracite, portrait en nuage de points */
+
+.hero-a {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  background: var(--anthracite);
+  color: var(--clair);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Trame discrète : la tôle perforée d'une porte de baie */
+.hero-a::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle, rgba(227,230,226,.07) 1px, transparent 1.4px) 0 0 / 14px 14px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 70%);
+  mask-image: linear-gradient(to right, #000 0%, transparent 70%);
+}
+.nuage {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+.hero-a__photo {
+  display: none;
+  position: absolute; right: 4vw; bottom: 0; height: 88%; width: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 98%);
+}
+.hero-a--secours .hero-a__photo { display: block; }
+
+.hero-a__texte {
+  position: relative; z-index: 2;
+  padding-top: calc(var(--entete) + 3rem);
+  padding-bottom: clamp(2.5rem, 8vh, 5.5rem);
+}
+.hero-a__nom {
+  font-size: clamp(3.25rem, 8.6vw, 8.75rem);
+  font-weight: 820; font-stretch: 125%;
+  line-height: 0.86; letter-spacing: -0.035em;
+}
+.ligne { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.ligne__in { display: block; will-change: transform; }
+
+.hero-a__role {
+  margin-top: 2rem; max-width: 38ch;
+  color: var(--clair-2); font-size: var(--t-1); line-height: 1.5;
+  text-wrap: pretty;
+}
+.hero-a__pitch {
+  margin-top: 0.75rem; max-width: 30ch;
+  font-size: var(--t-2); font-weight: 580; line-height: 1.35;
+  text-wrap: pretty;
+}
+.hero-a .actions { margin-top: 2rem; }
+.hero-a__colonne { max-width: min(100%, 44rem); }
+
+/* État initial pendant l'intro (évite tout flash avant GSAP) */
+.intro .hero-a .ligne__in { transform: translateY(112%); }
+.intro .hero-a .apparait { opacity: 0; }
+.intro .entete { opacity: 0; }
+
+@media (max-width: 767px) {
+  .hero-a { align-items: flex-end; }
+  .hero-a__texte { padding-top: 58svh; }
+  .hero-a__nom { font-size: clamp(3rem, 15vw, 5rem); }
+  .hero-a__role { margin-top: 1.25rem; }
+  .hero-a::before { -webkit-mask-image: none; mask-image: none; opacity: .5; }
+}
+/* Variante A+B : compléments à hero-a.css
+   - portes de baie scellées (intro reprise de la variante B)
+   - étiquettes volantes qui mènent aux projets, calées sur le portrait */
+
+/* ---------- Portes de baie (intro) ---------- */
+.portes { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: none; }
+.intro .portes { display: block; }
+.portes[hidden] { display: none !important; }
+.porte {
+  position: absolute; top: 0; bottom: 0; width: 50.2%;
+  overflow: hidden;
+  /* Tôle perforée, un ton plus clair que la scène pour qu'on voie les portes s'écarter */
+  background:
+    radial-gradient(circle, rgba(0,0,0,.45) 1.7px, transparent 2.2px) 0 0 / 11px 11px,
+    radial-gradient(circle, rgba(0,0,0,.45) 1.7px, transparent 2.2px) 5.5px 5.5px / 11px 11px,
+    linear-gradient(90deg, #353d42, #2d3438);
+  will-change: transform;
+}
+.porte--g { left: 0; box-shadow: inset -1px 0 0 rgba(227,230,226,.22), 18px 0 40px rgba(0,0,0,.45); }
+.porte--d {
+  right: 0;
+  background-position: 3px 0, 8.5px 5.5px, 0 0;
+  box-shadow: inset 1px 0 0 rgba(0,0,0,.5), -18px 0 40px rgba(0,0,0,.45);
+}
+/* Poignées */
+.porte::after {
+  content: ""; position: absolute; top: 50%; width: 10px; height: 120px; margin-top: -60px;
+  border-radius: 5px; background: linear-gradient(#56606a, #3a4348);
+  box-shadow: 0 1px 0 rgba(255,255,255,.1) inset;
+}
+.porte--g::after { right: 72px; }
+.porte--d::after { left: 72px; }
+/* Scellé : une étiquette collée sur la jointure, coupée en deux à l'ouverture */
+.sceau {
+  position: absolute; top: 50%; z-index: 2;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  white-space: nowrap;
+  font-family: var(--mono); font-stretch: 87.5%; font-weight: 600;
+  font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+  background: var(--signal); color: var(--encre);
+  padding: 0.7rem 1.2rem;
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+.porte--g .sceau { left: 100%; }
+.porte--d .sceau { left: 0; }
+
+/* ---------- Étiquettes volantes ---------- */
+/* La scène a la taille et la position du portrait (réglées par le script) :
+   les étiquettes restent au même endroit du portrait quelle que soit la fenêtre. */
+/* Au-dessus du bloc de texte (z-index 2) : sinon la boîte transparente de ce bloc
+   recouvre les étiquettes basses et intercepte leurs clics. La scène elle-même
+   laisse passer les clics ; seules les étiquettes les reçoivent. */
+.hero-a__scene { position: absolute; z-index: 3; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.hero-a__etiquettes { position: absolute; inset: 0; }
+.hero-a__etiquettes li { position: absolute; left: var(--x); top: var(--y); }
+.etiquette__rot { display: block; transform: rotate(var(--r, 0deg)); }
+.etiquette {
+  display: inline-block; pointer-events: auto; white-space: nowrap;
+  font-family: var(--mono); font-stretch: 87.5%; font-weight: 600; font-size: 0.8125rem;
+  background: var(--signal); color: var(--encre); text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 12px 22px -10px rgba(0,0,0,.7);
+  transition: transform .5s cubic-bezier(.3,1.6,.5,1);
+}
+.etiquette:hover { transform: translateY(-3px) rotate(-1.5deg); }
+.etiquette--claire { background: var(--clair); color: var(--encre); }
+
+.intro .hero-a .etiquette { opacity: 0; }
+
+@media (max-width: 767px) {
+  .hero-a__etiquettes li { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
+  .hero-a__etiquettes li.optionnel { display: none; }
+  .etiquette { font-size: 0.75rem; padding: 0.45rem 0.7rem; }
+}

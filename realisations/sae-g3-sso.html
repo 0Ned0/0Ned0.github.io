@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAÉ G3&nbsp;: annuaire central et connexion unique pour une petite entreprise | Eden Lorenzo</title>
+<meta name="description" content="SAÉ de BUT3&nbsp;: services d’entreprise, annuaire OpenLDAP, connexion unique authentik et 41 tests de sécurité, déployés en une commande avec Docker Compose.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/realisations/sae-g3-sso.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/realisations/sae-g3-sso.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../assets/css/charte.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Fermer">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="../parcours.html">Parcours &amp; CV</a></li>
+        <li><a href="../realisations/" aria-current="true">Réalisations</a></li>
+        <li><a href="../stage/analyse.html">Stage</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../en/realisations/sae-g3-sso.html" hreflang="en" lang="en" aria-label="English version of this page">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../realisations/">Réalisations</a></li><li aria-current="page">SAÉ G3</li></ol></nav>
+    <p class="tete__meta"><span class="semestre semestre--but3">S5, BUT3</span> <span class="mono">sept. → déc. 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">SAÉ G3&nbsp;: annuaire central et connexion unique pour une petite entreprise</h1>
+    <p class="tete__chapeau">En équipe de trois, fournir les services d’une petite entreprise (fichiers, forge Git, messagerie) derrière un seul compte, avec une authentification centralisée sur un annuaire OpenLDAP.</p>
+    <dl class="fiche"><div><dt>Type</dt><dd>SAÉ de BUT3, formation initiale, parcours DACS</dd></div><div><dt>Période</dt><dd>septembre → décembre 2026, S5</dd></div><div><dt>Équipe</dt><dd>trois étudiants</dd></div><div><dt>Mon rôle</dt><dd>migration vers Docker Compose, ajout de services (authentik pour la connexion unique et le portail «&nbsp;Mes applications&nbsp;», qui donne accès aux autres services), durcissement, gestion de projet</dd></div><div><dt>Technologies</dt><dd>Docker Compose, OpenLDAP, authentik, Caddy, Nextcloud, GitLab, docker-mailserver</dd></div></dl>
+  </div>
+</header>
+<section class="bloc" id="contexte" aria-labelledby="t-contexte">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contexte">Contexte</h2>
+    <div>
+      <div class="prose">
+        <p>La commande&nbsp;: fournir les services d’une petite entreprise (partage de fichiers, forge Git, messagerie, Nextcloud) avec une <strong>authentification centralisée</strong> (AAA) sur un annuaire OpenLDAP. La SAÉ se déroule en trois étapes&nbsp;: installation et guide d’utilisation, tests d’usage par l’autre groupe, puis tests d’intrusion par l’autre groupe et corrections. La soutenance finale comprend une installation en direct.</p>
+        <p>À la soutenance d’avancement, le jury nous a demandé une connexion unique (SSO), un portail qui centralise les services, l’envoi de mail vers l’extérieur, des déploiements automatisés, une gestion de projet visible et une présentation compréhensible par des non-techniciens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="fait" aria-labelledby="t-fait">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-fait">Ce que j’ai fait</h2>
+    <div>
+      <ol class="etapes">
+        <li><span class="quand">sept. → nov. 2026</span><strong>Une première architecture sur deux machines virtuelles</strong>Réalisée par une coéquipière. En la reprenant, j’ai relevé ses faiblesses&nbsp;: mots de passe en clair dans le rapport, LDAP ouvert sans chiffrement, un seul compte de lecture pour tous les services, aucune politique de mot de passe, GitLab ouvert à tous, aucune sauvegarde, rien de reproductible.</li>
+        <li><span class="quand">nov. 2026</span><strong>Migration complète vers Docker Compose (v1)</strong>Douze services conteneurisés et durcis.</li>
+        <li><span class="quand">déc. 2026</span><strong>Versions v2 à v6</strong>Corrections à partir des anomalies remontées sur le serveur de test (changement de mot de passe, webmail, bannissements de fail2ban).</li>
+        <li><span class="quand">déc. 2026</span><strong>v7&nbsp;: connexion unique avec authentik et portail «&nbsp;Mes applications&nbsp;»</strong>La réponse aux remarques du jury, après une étude comparative de quatre solutions (authentik, Keycloak, Authelia avec Homepage, LemonLDAP::NG). J’ai retenu authentik, seule à offrir à la fois le SSO et un portail filtré par groupe.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="archi" aria-labelledby="t-archi">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-archi">Architecture et sécurité</h2>
+    <div>
+      <figure class="trace">
+        <div class="schema">
+  <div class="schema__etage"><div class="noeud">Navigateur</div></div>
+  <div class="schema__etage"><div class="noeud noeud--cle">Caddy<small>seul point d’entrée HTTPS</small></div></div>
+  <div class="schema__etage"><div class="noeud noeud--cle">authentik<small>connexion unique et portail</small></div></div>
+  <div class="schema__etage"><div class="schema__groupe"><span class="schema__nom">applications, accès par groupe</span>
+    <div class="noeud">Nextcloud<small>fichiers et webmail</small></div>
+    <div class="noeud">GitLab<small>forge Git</small></div>
+    <div class="noeud">LAM<small>administration de l’annuaire</small></div>
+    <div class="noeud">Self Service Password<small>changement de mot de passe</small></div>
+  </div></div>
+  <div class="schema__etage"><div class="schema__groupe"><span class="schema__nom">réseaux Docker internes, sans accès Internet</span>
+    <div class="noeud noeud--cle">OpenLDAP<small>source unique des comptes</small></div>
+    <div class="noeud">docker-mailserver<small>Postfix et Dovecot</small></div>
+    <div class="noeud">Sauvegardes<small>annuaire et bases</small></div>
+  </div></div>
+</div>
+        <figcaption class="trace__legende"><p class="trace__titre">L’architecture v7, installée avec la seule commande <code class="mono-inline">docker compose up -d</code></p><p>Caddy est le seul point d’entrée. authentik vérifie l’identité auprès d’OpenLDAP puis ouvre les applications (OIDC pour GitLab et Nextcloud, forward-auth pour LAM). Annuaire, messagerie et sauvegardes restent sur des réseaux Docker internes, sans accès à Internet. Une PKI interne signe les certificats. Tout se configure seul, sans aucun clic.</p></figcaption>
+      </figure>
+      <div class="prose" style="margin-top:2.5rem">
+        <h3>Ce que j’ai mis en œuvre</h3>
+        <ul>
+          <li><strong>Annuaire</strong>&nbsp;: TLS obligatoire, connexion anonyme interdite, droits par rôle (les mots de passe ne sont jamais lisibles), un compte de service en lecture seule par application, politique de mot de passe (12 caractères, verrouillage de 15 minutes après 5 échecs, historique), hachage Argon2id.</li>
+          <li><strong>Accès par groupe</strong>&nbsp;: le portail n’affiche que les applications autorisées pour chaque utilisateur.</li>
+          <li><strong>Connexion</strong>&nbsp;: double authentification (TOTP) obligatoire pour les administrateurs, adresse IP bloquée après 10 échecs, une page de connexion qui ne révèle pas si un compte existe.</li>
+          <li><strong>Administration de l’annuaire</strong> (LAM) protégée par trois barrières&nbsp;: filtre IP, connexion unique d’administrateur avec TOTP, puis connexion à LAM.</li>
+          <li><strong>Messagerie</strong>&nbsp;: anti-usurpation d’expéditeur, pas de relais ouvert, STARTTLS obligatoire, fail2ban.</li>
+          <li><strong>Conteneurs</strong> sans privilèges (<code>cap_drop: ALL</code>, lecture seule, non-root quand c’est possible), secrets hors du dépôt.</li>
+          <li><strong>Sauvegardes quotidiennes</strong> de l’annuaire et des bases, avec une restauration testée.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="traces" aria-labelledby="t-traces">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-traces">Traces commentées</h2>
+    <div>
+      <div class="traces">
+        <figure class="trace trace--duo">
+          <div class="trace__paire">
+            <figure><a class="trace__visuel" href="../assets/img/g3-portail.webp" aria-label="Agrandir le portail administrateur"><img src="../assets/img/g3-portail.webp" width="1200" height="584" loading="lazy" alt="Portail d’un administrateur&nbsp;: cinq applications, dont l’administration de l’annuaire."></a><p class="trace__sous">Un administrateur&nbsp;: 5 applications, dont LAM.</p></figure>
+            <figure><a class="trace__visuel" href="../assets/img/g3-portail-demo.webp" aria-label="Agrandir le portail de l’utilisateur demo"><img src="../assets/img/g3-portail-demo.webp" width="1200" height="584" loading="lazy" alt="Portail de l’utilisateur demo&nbsp;: seulement Fichiers (Nextcloud) et Changer mon mot de passe."></a><p class="trace__sous">L’utilisateur «&nbsp;demo&nbsp;» (groupe nextcloud-users)&nbsp;: 2 applications.</p></figure>
+          </div>
+          <figcaption class="trace__legende"><p class="trace__titre">Le même portail, deux comptes, deux vues</p><p>Les droits sont portés par les groupes de l’annuaire&nbsp;: un compte du seul groupe nextcloud-users ne voit ni GitLab, ni la messagerie, ni l’administration. C’est le principe du moindre privilège appliqué à toute l’infrastructure, depuis un seul endroit.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Appliquer une politique de sécurité au niveau de l’infrastructure">AC33.03</abbr></p></figcaption>
+        </figure>
+        <figure class="trace">
+  <a class="trace__visuel" href="../assets/img/g3-script-mdp.webp" aria-label="Agrandir&nbsp;: La politique de mot de passe appliquée par le script de gestion des utilisateurs"><img src="../assets/img/g3-script-mdp.webp" width="1400" height="395" loading="lazy" alt="Terminal&nbsp;: le script gestion_users.sh refuse un mot de passe trop court (minimum 12 caractères), puis accepte le suivant."></a>
+  <figcaption class="trace__legende"><p class="trace__titre">La politique de mot de passe appliquée par le script de gestion des utilisateurs</p><p>Le script crée et modifie les comptes dans l’annuaire. Un mot de passe de moins de 12 caractères est refusé, le suivant est accepté&nbsp;: la règle est appliquée par l’infrastructure, pas laissée à la bonne volonté de chacun.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Créer des processus de traitement automatisé">AC33.01</abbr> <abbr class="ac" title="Appliquer une politique de sécurité au niveau de l’infrastructure">AC33.03</abbr></p></figcaption>
+</figure>
+        <figure class="trace">
+  <a class="trace__visuel" href="../assets/img/g3-totp.webp" aria-label="Agrandir&nbsp;: La double authentification demandée à la connexion"><img src="../assets/img/g3-totp.webp" width="1200" height="584" loading="lazy" alt="Page de connexion aux services G3&nbsp;: un code d’authentification à usage unique est demandé."></a>
+  <figcaption class="trace__legende"><p class="trace__titre">La double authentification demandée à la connexion</p><p>Après le mot de passe, authentik demande le code à usage unique de l’application d’authentification. Pour les administrateurs, l’enrôlement est imposé dès la première connexion.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Appliquer une politique de sécurité au niveau de l’infrastructure">AC33.03</abbr></p></figcaption>
+</figure>
+        <figure class="trace">
+          <div class="tableau-defile" tabindex="0" role="region" aria-label="Extrait des tests de sécurité">
+          <table class="tableau tableau--moyen">
+            <thead><tr><th scope="col">Test</th><th scope="col">Résultat attendu</th><th scope="col">État</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Connexion à l’annuaire sans chiffrement</th><td>refusée&nbsp;: TLS obligatoire</td><td class="ok">validé</td></tr>
+              <tr><th scope="row">Mail envoyé avec une adresse d’expéditeur usurpée</th><td>refusé par le serveur (code 553)</td><td class="ok">validé</td></tr>
+              <tr><th scope="row">Accès à LAM hors du réseau d’administration</th><td>refusé (code 403)</td><td class="ok">validé</td></tr>
+              <tr><th scope="row">Première connexion d’un administrateur</th><td>enrôlement TOTP imposé</td><td class="ok">validé</td></tr>
+              <tr><th scope="row">Mots de passe essayés en série</th><td>adresse IP bloquée après 10 échecs</td><td class="ok">validé</td></tr>
+              <tr><th scope="row">Restauration d’une sauvegarde (test 20)</th><td>annuaire et bases restaurés</td><td class="ok">validé</td></tr>
+              <tr><th scope="row">Installation à neuf (test 41)</th><td><code>docker compose up -d</code> seul&nbsp;: tout se configure</td><td class="ok">validé</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <figcaption class="trace__legende"><p class="trace__titre">Extrait des 41 tests de sécurité documentés et validés</p><p>Chaque mesure de sécurité a son test, consigné dans le journal du projet. C’est un test de cette liste qui a révélé la faille décrite plus bas.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Appliquer une politique de sécurité au niveau de l’infrastructure">AC33.03</abbr> <abbr class="ac" title="Accompagner le management de projet informatique">AC36.04</abbr></p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="problemes" aria-labelledby="t-problemes">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-problemes">Deux problèmes résolus</h2>
+    <div>
+      <div class="prose">
+        <h3>Une faille évitée grâce aux tests</h3>
+        <p>Un filtre IP mal placé dans la configuration de Caddy s’appliquait <em>après</em> la connexion unique&nbsp;: pour un utilisateur déjà connecté, il ne s’appliquait plus du tout. Un test l’a détecté (une redirection 302 au lieu d’un refus 403) et la faille a été corrigée avant la livraison.</p>
+        <h3>Un webmail coupé pour tout le monde</h3>
+        <p>Le webmail créait des comptes pour des utilisateurs sans boîte mail. Leurs connexions échouaient en boucle, et fail2ban finissait par bannir le conteneur Nextcloud pendant une semaine, ce qui coupait le webmail de tous les utilisateurs. Après une fausse piste (l’horloge du serveur), la cause a été trouvée et corrigée en deux versions (v3 et v4).</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="competences" aria-labelledby="t-competences">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-competences">Compétences développées</h2>
+    <div>
+<ul class="liste-ac"><li><abbr class="ac" title="Créer des processus de traitement automatisé">AC33.01</abbr><div><strong>Créer des processus de traitement automatisé</strong><p>Déploiement en une commande, configuration entièrement décrite par des fichiers, scripts de gestion des utilisateurs.</p></div></li><li><abbr class="ac" title="Configurer un serveur et des services réseaux de manière avancée">AC33.02</abbr><div><strong>Configurer un serveur et des services réseaux de manière avancée</strong><p>Plus de douze services conteneurisés, réseaux segmentés, PKI interne.</p></div></li><li><abbr class="ac" title="Appliquer une politique de sécurité au niveau de l’infrastructure">AC33.03</abbr><div><strong>Appliquer une politique de sécurité au niveau de l’infrastructure</strong><p>Droits par rôle dans l’annuaire, politique de mot de passe, connexion unique avec TOTP, moindre privilège.</p></div></li><li><abbr class="ac" title="Accompagner le management de projet informatique">AC36.04</abbr><div><strong>Accompagner le management de projet informatique</strong><p>Journal de projet daté, registre des décisions, backlog, versions taguées.</p></div></li><li><abbr class="ac" title="Intégrer des solutions dans un environnement de production">AC31.03</abbr><div><strong>Intégrer des solutions dans un environnement de production</strong><p>Livraisons successives (v1 à v7) sur le serveur de test, avec une procédure de mise à jour.</p></div></li></ul><p class="ce-ligne">Composantes essentielles mobilisées&nbsp;: <abbr class="ac" title="en sécurisant le système d’information">CE3.01</abbr> <abbr class="ac" title="en appliquant les normes en vigueur et les bonnes pratiques architecturales et de sécurité">CE3.03</abbr> <abbr class="ac" title="en assurant la continuité d’activité">CE3.04</abbr> <abbr class="ac" title="en inscrivant sa démarche au sein d’une équipe pluridisciplinaire">CE6.01</abbr> <abbr class="ac" title="en développant une communication efficace et collaborative">CE6.04</abbr></p>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="suite-g3" aria-labelledby="t-suite-g3">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-suite-g3">Limites et suite</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li>la v7 n’est pas encore installée sur le serveur de test,</li>
+          <li>l’envoi de mail vers l’extérieur reste à faire,</li>
+          <li>les tests d’intrusion de l’autre groupe (étape 3) sont à venir,</li>
+          <li>l’horloge du serveur doit être synchronisée (NTP), ce qui est indispensable au TOTP.</li>
+        </ul>
+        <div class="encadre"><strong>Le code</strong>Dépôt privé, disponible sur demande&nbsp;: il décrit nos défenses avant l’étape d’attaque.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="suite" aria-label="Autres réalisations">
+  <div class="suite__grille">
+    <a class="suite__lien suite__lien--precedent" href="../realisations/sae-crypto.html" rel="prev"><span class="suite__sens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Réalisation précédente</span><span class="suite__titre">SAÉ Crypto&nbsp;: enchères électroniques chiffrées</span></a>
+    <a class="suite__lien suite__lien--suivant" href="../realisations/homelab-proxmox.html" rel="next"><span class="suite__sens">Réalisation suivante <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="suite__titre">Homelab&nbsp;: un vieux portable devenu serveur</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Me contacter</h2>
+    <p class="pied__intro">Pour une alternance, une poursuite d’études ou une question sur un projet.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">Voir mon CV<span class="visuellement-cache"> (PDF, nouvel onglet)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Revenir en haut de la page">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

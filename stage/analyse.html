@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse de mon expérience en entreprise | Eden Lorenzo</title>
+<meta name="description" content="Analyse de mon stage chez ANETSYS&nbsp;: quatre situations de travail, les savoirs, savoir-faire et savoir-être mobilisés, et deux apprentissages.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/stage/analyse.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/stage/analyse.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../assets/css/charte.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Fermer">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="../parcours.html">Parcours &amp; CV</a></li>
+        <li><a href="../realisations/">Réalisations</a></li>
+        <li><a href="../stage/analyse.html" aria-current="page">Stage</a></li>
+        <li><a href="../competences.html">Compétences</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../en/stage/analyse.html" hreflang="en" lang="en" aria-label="English version of this page">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Stage</li></ol></nav>
+    <p class="tete__meta"><span class="semestre">Stage de BUT2</span> <span class="mono">juillet → août 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">Analyse de mon expérience en entreprise</h1>
+    <p class="tete__chapeau">Ce que mon stage chez ANETSYS m’a appris sur le métier, au-delà de la technique, mis en regard de l’expérience d’une camarade.</p>
+  </div>
+</header>
+<section class="bloc" id="depart" aria-labelledby="t-depart">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-depart">Le point de départ</h2>
+    <div>
+      <div class="prose">
+        <p>De juillet à août 2026, j’ai effectué mon stage de BUT2 chez ANETSYS, une entreprise de cybersécurité et de conseil informatique située à Bezannes, près de Reims, en tant que «&nbsp;Développeur IA&nbsp;». Ma mission principale&nbsp;: reprendre et adapter ReqCore, un logiciel open source de suivi des candidatures, pour moderniser le processus de recrutement de l’entreprise. Audit du code existant (Nuxt 4, PostgreSQL, MinIO, Docker), import du vivier de candidats, développement d’un matching par IA, puis mise en service.</p>
+        <p>Cette analyse s’appuie sur mon expérience et sur des échanges en binôme avec <strong>une camarade en support informatique dans une société d’infogérance</strong>. Malgré deux missions très différentes, un projet de développement mené seul pendant plusieurs semaines d’un côté, des tickets courts traités en équipe de l’autre, nous avons identifié quatre situations de travail communes.</p>
+        <p><a href="../realisations/stage-anetsys.html">Voir le détail technique de la mission</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="situations" aria-labelledby="t-situations">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-situations">Quatre situations de travail</h2>
+    <div>
+<article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 1</span>S’intégrer dans un environnement de travail imposé</h3>
+        <div class="prose"><p>Toute nouvelle personne doit s’approprier les logiciels qui font partie du fonctionnement de l’entreprise et se conformer à des droits d’accès limités. Ma camarade a dû prendre en main l’outil de gestion des tickets et la téléphonie de son entreprise. De mon côté, je travaillais sur un poste Windows sans droits d’administrateur&nbsp;: chaque installation ou mise à jour, notamment de Docker et de mon éditeur de code, demandait l’intervention de la personne responsable de l’infrastructure.</p></div>
+        <dl class="savoirs">
+          <div><dt>Savoirs</dt><dd>le fonctionnement d’un système d’information, la gestion des droits</dd></div>
+          <div><dt>Savoir-faire</dt><dd>prendre en main rapidement un outil, formuler une demande d’accès claire</dd></div>
+          <div><dt>Savoir-être</dt><dd>adaptabilité, patience, respect des règles de sécurité</dd></div>
+        </dl>
+      </article><article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 2</span>Résoudre des problèmes techniques</h3>
+        <div class="prose"><p>Pour moi, il s’agissait de comprendre une stack que je ne connaissais pas, de corriger les bugs et de m’assurer qu’aucun ajout ne cassait l’existant&nbsp;: après chaque modification, je relançais l’ensemble des tests, les miens comme ceux déjà écrits. Quand un bug apparaissait, je cherchais les changements faits juste avant, quitte à revenir à un ancien commit. Pour ma camarade, il s’agissait de traiter les demandes récurrentes des clients&nbsp;: réinitialisations de mots de passe, attribution de droits de lecture ou d’écriture, création de profils, gestion de listes de distribution.</p></div>
+        <dl class="savoirs">
+          <div><dt>Savoirs</dt><dd>frameworks web, bases de données, Git, outils d’administration des comptes</dd></div>
+          <div><dt>Savoir-faire</dt><dd>diagnostic, tests de non-régression, branches par fonctionnalité, suivi des tickets</dd></div>
+          <div><dt>Savoir-être</dt><dd>rigueur, persévérance</dd></div>
+        </dl>
+      </article><article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 3</span>Rendre compte de son travail à la hiérarchie</h3>
+        <div class="prose"><p>Je préparais des présentations de l’avancement du projet pour mon maître de stage, le dirigeant de l’entreprise. Ce travail prend du temps sur le développement, mais c’est lui qui permet d’obtenir des retours et des décisions. Après une première présentation appuyée sur un diagramme comparant le processus existant et les solutions envisagées, j’ai découvert que rediriger les candidats d’Indeed vers ReqCore imposait de sponsoriser chaque offre, de 150 à 300 € par offre et par mois (tarif public). Je l’ai signalé, et nous avons décidé de recentrer le projet sur l’outil seul. Chez ma camarade, un ticket n’est fermé qu’après validation par un responsable et confirmation auprès du client.</p></div>
+        <dl class="savoirs">
+          <div><dt>Savoirs</dt><dd>chiffrer un coût, modéliser un processus</dd></div>
+          <div><dt>Savoir-faire</dt><dd>synthétiser et présenter un avancement</dd></div>
+          <div><dt>Savoir-être</dt><dd>transparence, acceptation des critiques</dd></div>
+        </dl>
+      </article><article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 4</span>Dépendre des autres et gérer l’attente</h3>
+        <div class="prose"><p>Chez ma camarade, les postes bloqués par l’outil de détection des menaces ne pouvaient être remis en service que par ses responsables, et certains dépannages dépendaient de techniciens souvent occupés, pendant que le client s’impatientait. Elle exposait d’abord le problème à ses collègues, puis allait signaler le ticket à son responsable, tout en négociant un délai avec le client. Pour ma part, les réponses sur le paramétrage des critères de matching ou sur l’infrastructure pouvaient tarder&nbsp;: j’ai appris à poser mes questions tôt, à avancer sur d’autres tâches en attendant, et à garder une trace de tout (tableau Kanban, Git), puisque personne d’autre ne suivait le projet au quotidien. Seul sur une stack inconnue, j’ai aussi dû faire des compromis, comme abandonner une première solution reposant sur des services externes, jugée non rentable.</p></div>
+        <dl class="savoirs">
+          <div><dt>Savoirs</dt><dd>les circuits de décision et de validation d’une organisation</dd></div>
+          <div><dt>Savoir-faire</dt><dd>poser ses questions tôt, avancer sur une autre tâche, tout tracer</dd></div>
+          <div><dt>Savoir-être</dt><dd>autonomie, proactivité, diplomatie, gestion du stress</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="resume" aria-labelledby="t-resume">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-resume">En résumé</h2>
+    <div>
+      <figure class="trace">
+        <div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau des situations de travail">
+        <table class="tableau tableau--large tableau--empile">
+          <thead><tr><th scope="col">Situation de travail</th><th scope="col">Savoirs</th><th scope="col">Savoir-faire</th><th scope="col">Savoir-être</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. S’intégrer dans un environnement imposé</th><td data-label="Savoirs&nbsp;:">fonctionnement d’un SI, gestion des droits</td><td data-label="Savoir-faire&nbsp;:">prise en main rapide d’un outil, demande d’accès claire</td><td data-label="Savoir-être&nbsp;:">adaptabilité, patience, respect des règles de sécurité</td></tr>
+            <tr><th scope="row">2. Résoudre des problèmes techniques</th><td data-label="Savoirs&nbsp;:">frameworks web, bases de données, Git, administration des comptes</td><td data-label="Savoir-faire&nbsp;:">diagnostic, tests de non-régression, branches, suivi des tickets</td><td data-label="Savoir-être&nbsp;:">rigueur, persévérance</td></tr>
+            <tr><th scope="row">3. Rendre compte à la hiérarchie</th><td data-label="Savoirs&nbsp;:">chiffrage d’un coût, modélisation</td><td data-label="Savoir-faire&nbsp;:">synthèse et présentation de l’avancement</td><td data-label="Savoir-être&nbsp;:">transparence, acceptation des critiques</td></tr>
+            <tr><th scope="row">4. Dépendre des autres, gérer l’attente</th><td data-label="Savoirs&nbsp;:">circuits de décision et de validation</td><td data-label="Savoir-faire&nbsp;:">questions posées tôt, travail en parallèle, traçabilité</td><td data-label="Savoir-être&nbsp;:">autonomie, proactivité, diplomatie, gestion du stress</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption class="trace__legende"><p class="trace__titre">Les quatre situations, croisées avec ce qu’elles mobilisent</p><p>Le métier d’informaticien ne se limite pas à la technique&nbsp;: s’intégrer, rendre compte et composer avec les autres comptent autant que coder.</p><p class="trace__preuve">Ce que ça prouve&nbsp;: <abbr class="ac" title="Rendre compte de son activité professionnelle">AC26.04</abbr></p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="apprentissages" aria-labelledby="t-apprentissages">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-apprentissages">Deux apprentissages</h2>
+    <div>
+      <div class="prose">
+        <h3>Comprendre son environnement avant d’agir</h3>
+        <p>Au début du stage, l’audit de ReqCore m’a pris beaucoup de temps&nbsp;: le projet de base contenait du code dupliqué et des dépendances superflues, et chaque compilation durait plusieurs minutes, ce qui m’a appris à regrouper mes modifications avant de tester. Avant de modifier quoi que ce soit, il faut comprendre comment le code est agencé et se renseigner sur les langages et technologies utilisés, que le projet soit repris ou imposé. C’est important pour moi&nbsp;: je serai régulièrement amené à reprendre des projets existants, et en cybersécurité, auditer un système suppose d’abord d’en comprendre le fonctionnement.</p>
+        <h3>Organiser les privilèges sans freiner le travail</h3>
+        <p>Le principe du moindre privilège est indispensable&nbsp;: l’outil qui bloquait les postes chez ma camarade protège réellement contre les logiciels malveillants. Mais quand seules une ou deux personnes détiennent les droits, toute la chaîne ralentit&nbsp;: j’attendais une intervention à chaque mise à jour de Docker, et le client de ma camarade restait sans poste. Il faut concilier sécurité et fluidité, en prévoyant dès l’arrivée les droits nécessaires au poste, en s’appuyant sur une liste de logiciels validés et en déléguant des droits limités à plusieurs personnes habilitées.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="lien" aria-labelledby="t-lien">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-lien">Le lien avec mon projet</h2>
+    <div>
+      <div class="prose">
+        <p>Je souhaite poursuivre mes études en cybersécurité et infrastructure. Je devrai concevoir des politiques d’accès, et ce stage m’a montré qu’une sécurité qui bloque le travail finit souvent par être contournée. Les deux apprentissages que je retiens, comprendre l’environnement avant d’agir et organiser les privilèges sans freiner le travail, me serviront directement dans la suite de mes études et dans mon futur métier.</p>
+      </div>
+      <div class="traces" style="margin-top:2.5rem">
+        <figure class="trace">
+          <div class="schema">
+  <div class="schema__etage"><div class="noeud">Navigateur</div></div>
+  <div class="schema__etage"><div class="noeud noeud--cle">Application Nuxt 4<small>interfaces et API</small></div></div>
+  <div class="schema__etage">
+    <div class="noeud">PostgreSQL<small>base de données</small></div>
+    <div class="noeud">Stockage de fichiers<small>compatible S3 (MinIO)</small></div>
+    <div class="noeud noeud--externe">API d’IA générative<small>évaluation des candidatures</small></div>
+  </div>
+  <p class="schema__legende"><span class="cle">brique que j’ai fait évoluer</span><span class="pointille">service externe</span></p>
+</div>
+          <figcaption class="trace__legende"><p class="trace__titre">Rappel&nbsp;: l’architecture de ReqCore, en version générique</p></figcaption>
+        </figure>
+        <figure class="trace">
+          <div class="schema">
+  <ol class="flux">
+    <li><div class="noeud">Offre d’emploi</div></li>
+    <li><div class="noeud noeud--cle">Réglages par offre<small>modèle, seuil de pertinence, critères pondérés</small></div></li>
+    <li><div class="noeud">Évaluation de tout le vivier de candidats</div></li>
+    <li><div class="noeud">Classement</div></li>
+    <li><div class="noeud noeud--cle">Mise en avant<small>des candidats qui ont postulé</small></div></li>
+  </ol>
+</div>
+          <figcaption class="trace__legende"><p class="trace__titre">Rappel&nbsp;: le fonctionnement du matching que j’ai développé</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Me contacter</h2>
+    <p class="pied__intro">Pour une alternance, une poursuite d’études ou une question sur un projet.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">Voir mon CV<span class="visuellement-cache"> (PDF, nouvel onglet)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Revenir en haut de la page">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

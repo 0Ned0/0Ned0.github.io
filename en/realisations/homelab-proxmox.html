@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab: an old laptop turned into a virtualisation server | Eden Lorenzo</title>
+<meta name="description" content="Personal project: an old laptop turned into a Proxmox VE server, with a virtual machine displayed on the TV through PCIe passthrough.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/realisations/homelab-proxmox.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/realisations/homelab-proxmox.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../../assets/css/charte.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Close">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../a-propos.html">About</a></li>
+        <li><a href="../parcours.html">Background &amp; CV</a></li>
+        <li><a href="../realisations/" aria-current="true">Projects</a></li>
+        <li><a href="../stage/analyse.html">Internship</a></li>
+        <li><a href="../competences.html">Skills</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../../realisations/homelab-proxmox.html" hreflang="fr" lang="fr" aria-label="Version française de cette page">FR</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../realisations/">Projects</a></li><li aria-current="page">Homelab</li></ol></nav>
+    <p class="tete__meta"><span class="semestre">S4 → S5</span> <span class="mono">Apr. 2026, then Nov. → Dec. 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">Homelab: an old laptop turned into a virtualisation server</h1>
+    <p class="tete__chapeau">Reuse an unused laptop as a home server: both a living-room PC plugged into the TV and a base for hosting services.</p>
+    <dl class="fiche"><div><dt>Type</dt><dd>personal project, alone</dd></div><div><dt>Period</dt><dd>April 2026 (S4, ZimaOS), then late November → December 2026 (S5, Proxmox VE)</dd></div><div><dt>Hardware</dt><dd>HP ProBook 650 G2: i3-6100U, 16 GB of RAM, 256 GB SSD</dd></div><div><dt>Technologies</dt><dd>Proxmox VE, Linux Mint, PCIe and USB passthrough, RustDesk</dd></div></dl>
+  </div>
+</header>
+<section class="bloc" id="contexte" aria-labelledby="t-contexte">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contexte">Context</h2>
+    <div>
+      <div class="prose">
+        <p><strong>Goal</strong>: reuse an unused laptop as a home server, both a living-room PC plugged into the TV and a base for hosting services (file sharing, Git forge, tests).</p>
+        <p><strong>Constraints</strong>: limited hardware (2 cores, 4 threads, 16 GB of RAM, 256 GB SSD), zero budget, laptop used with the lid closed.</p>
+        <p><strong>Hardware choice</strong>: the HP ProBook 650 G2 won over two other laptops limited to 4 GB of RAM. The SSD avoids the input/output slowdowns of virtual machines and databases.</p>
+        <p>In April 2026 (semester 4), I made first attempts with ZimaOS, a NAS system with Docker. At the end of November 2026 (semester 5), I took the project up seriously and switched to Proxmox VE.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="choix" aria-labelledby="t-choix">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-choix">Why Proxmox VE</h2>
+    <div>
+      <div class="prose">
+        <p>ZimaOS, a turnkey NAS, could not provide a full workstation on top of the services. Proxmox VE allows both: <strong>a single Linux Mint virtual machine</strong> for the living-room PC and, alongside it, <strong>containerised services</strong> (LXC and Docker), lighter than virtual machines. With 16 GB of RAM and 2 cores, that matters: several virtual machines were planned at first, the final choice favours restraint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="en-place" aria-labelledby="t-en-place">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-en-place">What is in place</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li>The <strong>Proxmox VE</strong> hypervisor with a fixed IP address, its web interface over HTTPS and SSH, and a local name declared on the router.</li>
+          <li>A <strong>Linux Mint virtual machine</strong> (XFCE) used as the living-room PC:
+            <ul>
+              <li>PCIe passthrough of the Intel HD 520 graphics chip: the picture goes straight to the TV over DisplayPort.</li>
+              <li>USB passthrough of the Bluetooth chip: sound goes to wireless headphones or a speaker.</li>
+              <li>Remote control from my Mac with RustDesk (video, music, Pomodoro timer on the TV).</li>
+            </ul>
+          </li>
+          <li>The <strong>Proxmox firewall</strong> enabled on the virtual machine’s interface, and <strong>Wake-on-LAN</strong> configured and tested.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="problemes" aria-labelledby="t-problemes">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-problemes">Problems solved</h2>
+    <div>
+      <div class="tableau-defile" tabindex="0" role="region" aria-label="Problems encountered and solutions">
+      <table class="tableau tableau--moyen">
+        <thead><tr><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead>
+        <tbody>
+          <tr><td>I/O error while partitioning the SSD, then <code>apt</code> blocked by the paid Enterprise repositories (error 401)</td><td>Reinstallation, then switch to the community repositories</td></tr>
+          <tr><td>The name <code>srv.local</code> conflicts with mDNS (Bonjour) on macOS</td><td>Name <code>srv.lan</code> declared on the router</td></tr>
+          <tr><td>Missing graphics libraries (libgl1, libegl1) for VirGL display</td><td>Package installation</td></tr>
+          <tr><td>xrdp crashes (conflict with VirGL and a double XFCE session)</td><td>Dropped xrdp in favour of RustDesk</td></tr>
+          <tr><td>Badly tuned memory (ballooning): the virtual machine shuts down abruptly</td><td>Static memory, without ballooning</td></tr>
+          <tr><td>A “ghost” internal screen hides the taskbar on the TV</td><td>Kernel option <code>video=eDP-1:d</code></td></tr>
+          <tr><td>The built-in sound card shares the network card’s IOMMU group: it cannot be passed to the virtual machine</td><td>Workaround with USB passthrough of the Bluetooth chip</td></tr>
+          <tr><td>QWERTY keyboard on the console, sleep when the lid closes</td><td>System settings</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="prose" style="margin-top:1.5rem"><p>Each time, I looked for the cause (logs, IOMMU groups) rather than reinstalling at random.</p></div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="traces" aria-labelledby="t-traces">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-traces">Commented evidence</h2>
+    <div>
+      <div class="traces">
+        <figure class="trace">
+  <a class="trace__visuel" href="../../assets/img/proxmox.webp" aria-label="Enlarge: The Proxmox VE dashboard"><img src="../../assets/img/proxmox.webp" width="1200" height="543" loading="lazy" alt="Proxmox VE dashboard: the server node and the Linux Mint virtual machine running. Addresses are blurred."></a>
+  <figcaption class="trace__legende"><p class="trace__titre">The Proxmox VE dashboard</p><p>The server node and the Linux Mint virtual machine, seen from the Proxmox web interface. Addresses are blurred.</p><p class="trace__preuve">What it shows: <abbr class="ac" title="Configure a server and network services at an advanced level">AC33.02</abbr></p></figcaption>
+</figure>
+        <figure class="trace">
+  <a class="trace__visuel trace__visuel--portrait" href="../../assets/img/homelab-tv.webp" aria-label="Enlarge: The virtual machine displayed directly on the TV"><img src="../../assets/img/homelab-tv.webp" width="900" height="1200" loading="lazy" alt="The TV shows the Linux Mint desktop of the virtual machine. Below it, the Mac controls the same session remotely."></a>
+  <figcaption class="trace__legende"><p class="trace__titre">The virtual machine displayed directly on the TV</p><p>The laptop’s graphics chip is passed through to the virtual machine (PCIe passthrough): the TV shows Linux Mint without going through a remote desktop. On the Mac below, the same session controlled with RustDesk.</p><p class="trace__preuve">What it shows: <abbr class="ac" title="Configure a server and network services at an advanced level">AC33.02</abbr> <abbr class="ac" title="Deploy and maintain an organisation’s network according to its needs">AC33.04</abbr></p></figcaption>
+</figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="competences" aria-labelledby="t-competences">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-competences">Skills developed</h2>
+    <div>
+<ul class="liste-ac"><li><abbr class="ac" title="Configure a server and network services at an advanced level">AC33.02</abbr><div><strong>Configure a server and network services at an advanced level</strong><p>Proxmox VE, PCIe and USB passthrough, analysis of IOMMU groups.</p></div></li><li><abbr class="ac" title="Apply a security policy at infrastructure level">AC33.03</abbr><div><strong>Apply a security policy at infrastructure level</strong><p>Firewall on the virtual machine’s interface, isolation, outside access planned through a VPN rather than open ports.</p></div></li><li><abbr class="ac" title="Deploy and maintain an organisation’s network according to its needs">AC33.04</abbr><div><strong>Deploy and maintain an organisation’s network according to its needs</strong><p>Local name declared on the router, fixed IP, Wake-on-LAN.</p></div></li></ul><p class="ce-ligne">Essential components involved: <abbr class="ac" title="providing an optimal quality of service">CE3.02</abbr> <abbr class="ac" title="ensuring business continuity">CE3.04</abbr> <abbr class="ac" title="respecting the economic, social and environmental stakes of data storage">CE4.02</abbr></p>
+      <div class="prose" style="margin-top:1.5rem"><p>Reusing hardware connects with my technology watch this semester on the environmental impact of producing digital components.</p></div><p class="ce-ligne">Codes such as AC33.02 refer to the learning outcomes of the French national BUT Computer Science curriculum (DACS track). Hover over a code to read it.</p>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="retiens" aria-labelledby="t-retiens">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-retiens">What I take away</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li>Sizing carefully when resources are limited.</li>
+          <li>Diagnosing (logs, IOMMU groups) rather than reinstalling at random.</li>
+          <li>Knowing when to drop a tool (xrdp) for a solution that works.</li>
+        </ul>
+        <h3>Next steps</h3>
+        <p>Set the Mint virtual machine to a fixed 4 GB of RAM, create a lightweight LXC container for Docker, a Samba share, a Git forge (GitLab CE, or Forgejo depending on RAM) with an image registry, a local DNS and monitoring. Then outside access through a VPN (WireGuard or Tailscale) without opening ports, an HTTPS reverse proxy, key-only SSH, fail2ban, and Proxmox backups to an external drive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="suite" aria-label="Other projects">
+  <div class="suite__grille">
+    <a class="suite__lien suite__lien--precedent" href="../realisations/sae-g3-sso.html" rel="prev"><span class="suite__sens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous project</span><span class="suite__titre">SAÉ G3: central directory and single sign-on</span></a>
+    <a class="suite__lien suite__lien--suivant" href="../realisations/stage-anetsys.html" rel="next"><span class="suite__sens">Next project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="suite__titre">Internship at ANETSYS: AI matching</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Get in touch</h2>
+    <p class="pied__intro">For a work-study position, further studies or a question about a project.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">View my CV<span class="visuellement-cache"> (PDF, opens in a new tab)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Back to top">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/vendor/SplitText.min.js"></script>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

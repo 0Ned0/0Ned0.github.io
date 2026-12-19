@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAÉ Crypto: encrypted electronic auctions | Eden Lorenzo</title>
+<meta name="description" content="Second-year team project: electronic auctions encrypted with Damgård-Jurik. A check that prevents the winner from changing their price.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/realisations/sae-crypto.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/realisations/sae-crypto.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../../assets/css/charte.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Close">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../a-propos.html">About</a></li>
+        <li><a href="../parcours.html">Background &amp; CV</a></li>
+        <li><a href="../realisations/" aria-current="true">Projects</a></li>
+        <li><a href="../stage/analyse.html">Internship</a></li>
+        <li><a href="../competences.html">Skills</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../../realisations/sae-crypto.html" hreflang="fr" lang="fr" aria-label="Version française de cette page">FR</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../realisations/">Projects</a></li><li aria-current="page">SAÉ Crypto</li></ol></nav>
+    <p class="tete__meta"><span class="semestre">S4</span> <span class="mono">Feb. → Mar. 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">SAÉ Crypto: encrypted electronic auctions</h1>
+    <p class="tete__chapeau">Improve and secure a Java client-server auction application, encrypting bids with Damgård-Jurik, a homomorphic encryption scheme.</p>
+    <dl class="fiche"><div><dt>Type</dt><dd>SAÉ S4.B.01 “Deploy and secure services in a network”, second year</dd></div><div><dt>Period</dt><dd>February → March 2026, semester 4</dd></div><div><dt>Team</dt><dd>Thomas Baert, Nathan Trioleyre, Théo Fuchs and me</dd></div><div><dt>My share</dt><dd>the winner’s claim (ciphertext check), network and database, interface, continuous integration</dd></div><div><dt>Technologies</dt><dd>Java, JavaFX, Quartz, Oracle (JDBC), Damgård-Jurik, RSA, Docker, GitLab CI</dd></div></dl>
+  </div>
+</header>
+<section class="bloc" id="contexte" aria-labelledby="t-contexte">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contexte">Context</h2>
+    <div>
+      <div class="prose">
+        <p>This SAÉ completes the secure auction application project started in September 2025, with the same team. The task was to <strong>replace the RSA encryption of bids with Damgård-Jurik</strong>, a homomorphic encryption scheme. RSA and SHA-256 remain for message authentication.</p>
+        <p>The client’s brief: improve and secure this Java client-server electronic auction application. Restructure the code, write unit and integration tests, redo the interface, change the encryption of bids and deploy with Docker.</p>
+        <p>The project ran in two sprints and a final review, with an individual report of contributions and a peer assessment in percentages.</p>
+        <h3>The architecture</h3>
+        <p>A JavaFX client talks to the server (Quartz for auction sessions, a generic Repository, Oracle through JDBC) and to an Authority. Damgård-Jurik keeps bids confidential, RSA and SHA-256 authenticate the messages. A Docker image is published by a GitLab CI pipeline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="contribution" aria-labelledby="t-contribution">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-contribution">My contribution</h2>
+    <div>
+      <div class="prose">
+        <ul>
+          <li><strong>The winner’s claim</strong>: on the client side, I store the clear price and the random value used to encrypt it. On the server side (<code>ManifestationVainqueur.java</code>), I recompute the ciphertext to check that it matches the original bid. <strong>The winner cannot change their price after the auction closes.</strong> I updated the <code>sae_crypto</code> library accordingly.</li>
+          <li><strong>Network and database</strong>: switched the maximum price and maximum number of bidders to <code>BigInteger</code>, and added two methods (<code>GetEncheresRejointes</code>, <code>GetNombreEncherisseurs</code>).</li>
+          <li><strong>Interface</strong>: a grid of three offers per row, centring, global search across the whole database.</li>
+          <li><strong>Continuous integration</strong>: a <code>.gitlab-ci.yml</code> that rebuilds the Docker image on every update of the development branch.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="traces" aria-labelledby="t-traces">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-traces">Commented evidence</h2>
+    <div>
+      <div class="traces">
+        <figure class="trace">
+  <a class="trace__visuel trace__visuel--clair" href="../../assets/img/crypto-protocole.webp" aria-label="Enlarge: The modified auction protocol"><img src="../../assets/img/crypto-protocole.webp" width="900" height="910" loading="lazy" alt="Sequence diagram of the modified auction protocol: exchanges between the bidder, the server and the authority (labels in French)."></a>
+  <figcaption class="trace__legende"><p class="trace__titre">The modified auction protocol</p><p>The exchanges between the bidder, the server and the authority (labels in French). Bids stay encrypted throughout the auction. At the end, the winner comes forward with their price and the random value, which the server checks.</p><p class="trace__preuve">What it shows: <abbr class="ac" title="Understand the stakes and means of securing data and code">AC22.03</abbr> <abbr class="ac" title="Design and develop communicating applications">AC23.01</abbr></p></figcaption>
+</figure>
+        <figure class="trace">
+          <div class="code">
+            <div class="code__entete"><span>ManifestationVainqueur.java</span><span>lines 83 to 108</span></div>
+            <pre tabindex="0" aria-label="Java code excerpt, lines 83 to 108"><code><span class="l cle" data-n="83">if (alea != null) {</span><span class="l" data-n="84">    OffreEnchereRepository offreEnchereRepository = new OffreEnchereRepository(OffreEnchere::new);</span><span class="l cle" data-n="85">    OffreEnchere offre = offreEnchereRepository.getOffreParSessionEtClient(idEnchere, idClient);</span><span class="l" data-n="86">    if (offre != null) {</span><span class="l" data-n="87">        try {</span><span class="l" data-n="88">            String serverKeysStr = new String(Files.readAllBytes(Paths.get(<span class="str">"keys/server_encryption.json"</span>)));</span><span class="l" data-n="89">            PaireCles paireClesAutorite = FormatteurClesDJ.parsePaireClesDJ(serverKeysStr);</span><span class="l" data-n="90">            Chiffreur chiffreur = new Chiffreur(GenerateurClesDemarrage.B, GenerateurClesDemarrage.V);</span><span class="l cle" data-n="91">            byte[] montantChiffreSimuleBytes = chiffreur.chiffrer(prixFinal.toByteArray(), alea, paireClesAutorite);</span><span class="l" data-n="92">            BigInteger montantChiffreSimule = new BigInteger(1, montantChiffreSimuleBytes);</span><span class="l" data-n="93">            BigInteger montantChiffreOrigine = new BigInteger(offre.getMontantChiffre());</span><span class="l" data-n="94"></span><span class="l cle" data-n="95">            if (!montantChiffreSimule.equals(montantChiffreOrigine)) {</span><span class="l cle" data-n="96">                Log.log(<span class="str">"Tentative de fraude ! Le prix manifesté ne correspond pas à l'offre chiffrée initiale."</span>);</span><span class="l cle" data-n="97">                return renvoyerErreur(<span class="str">"Le prix final et l'aléa ne correspondent pas au chiffrement initial."</span>);</span><span class="l" data-n="98">            }</span><span class="l" data-n="99">        } catch (Exception e) {</span><span class="l" data-n="100">            Log.log(<span class="str">"Erreur lors de la vérification de l'aléa : "</span> + e.getMessage());</span><span class="l" data-n="101">            return renvoyerErreur(<span class="str">"Erreur interne lors de la vérification."</span>);</span><span class="l" data-n="102">        }</span><span class="l" data-n="103">    } else {</span><span class="l" data-n="104">        return renvoyerErreur(<span class="str">"Aucune offre trouvée pour ce client pour cette enchère."</span>);</span><span class="l" data-n="105">    }</span><span class="l" data-n="106">} else {</span><span class="l cle" data-n="107">    return renvoyerErreur(<span class="str">"L'aléa est manquant pour vérifier l'intégrité de l'enchère."</span>);</span><span class="l" data-n="108">}</span></code></pre>
+          </div>
+          <figcaption class="trace__legende">
+            <p class="trace__titre">The check that stops the winner from cheating (code in French)</p>
+            <ul class="notes-code">
+              <li><span class="lignes">l. 83 and 107</span><span>Without the random value used when the bid was encrypted (<code>alea</code>), the claim is refused.</span></li>
+              <li><span class="lignes">l. 85</span><span>The server fetches the encrypted bid this client sent during the auction.</span></li>
+              <li><span class="lignes">l. 91</span><span>It re-encrypts the announced price with the same random value and the same keys.</span></li>
+              <li><span class="lignes">l. 95 to 97</span><span>If the result differs from the original ciphertext, the price was changed: the attempt is logged and refused.</span></li>
+            </ul>
+            <p style="margin-top:1rem">Damgård-Jurik is a probabilistic encryption scheme: the same price, encrypted with the same random value, gives exactly the same ciphertext. The winner can therefore prove their price without the server needing to decrypt the other bids, but cannot announce a different one.</p>
+            <p class="trace__preuve">What it shows: <abbr class="ac" title="Understand the stakes and means of securing data and code">AC22.03</abbr></p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="competences" aria-labelledby="t-competences">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-competences">Skills developed</h2>
+    <div>
+<ul class="liste-ac"><li><abbr class="ac" title="Understand the stakes and means of securing data and code">AC22.03</abbr><div><strong>Understand the stakes and means of securing data and code</strong><p>Integrity of bids guaranteed by recomputing the ciphertext when the winner comes forward.</p></div></li><li><abbr class="ac" title="Design and develop communicating applications">AC23.01</abbr><div><strong>Design and develop communicating applications</strong><p>Client-server-authority exchanges in a communicating Java application.</p></div></li><li><abbr class="ac" title="Evolve an existing application">AC31.02</abbr><div><strong>Evolve an existing application</strong><p>Evolving an existing application: new encryption, database, interface.</p></div></li><li><abbr class="ac" title="Create automated processing workflows">AC33.01</abbr><div><strong>Create automated processing workflows</strong><p>GitLab CI pipeline that rebuilds the Docker image on every update.</p></div></li></ul><p class="ce-ligne">Essential components involved: <abbr class="ac" title="applying algorithmic principles">CE1.03</abbr> <abbr class="ac" title="securing the information system">CE3.01</abbr> <abbr class="ac" title="working within a multidisciplinary team">CE6.01</abbr></p><p class="ce-ligne">Codes such as AC33.02 refer to the learning outcomes of the French national BUT Computer Science curriculum (DACS track). Hover over a code to read it.</p>
+      <div class="encadre" style="margin-top:2rem"><strong>The code</strong>It will be published once I have checked that it contains no secrets (keys, database passwords).</div>
+    </div>
+  </div>
+</section>
+
+<nav class="suite" aria-label="Other projects">
+  <div class="suite__grille">
+    <a class="suite__lien suite__lien--precedent" href="../realisations/stage-anetsys.html" rel="prev"><span class="suite__sens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous project</span><span class="suite__titre">Internship at ANETSYS: AI matching</span></a>
+    <a class="suite__lien suite__lien--suivant" href="../realisations/sae-g3-sso.html" rel="next"><span class="suite__sens">Next project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="suite__titre">SAÉ G3: central directory and single sign-on</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Get in touch</h2>
+    <p class="pied__intro">For a work-study position, further studies or a question about a project.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">View my CV<span class="visuellement-cache"> (PDF, opens in a new tab)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Back to top">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/vendor/SplitText.min.js"></script>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

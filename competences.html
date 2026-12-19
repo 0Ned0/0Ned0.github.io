@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compétences | Eden Lorenzo</title>
+<meta name="description" content="Les compétences du BUT Informatique parcours DACS (Réaliser, Administrer, Collaborer) reliées aux réalisations qui les prouvent.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/competences.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/competences.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/charte.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="./">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Fermer">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="./">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="parcours.html">Parcours &amp; CV</a></li>
+        <li><a href="realisations/">Réalisations</a></li>
+        <li><a href="stage/analyse.html">Stage</a></li>
+        <li><a href="competences.html" aria-current="page">Compétences</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="en/competences.html" hreflang="en" lang="en" aria-label="English version of this page">EN</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="./">Accueil</a></li><li aria-current="page">Compétences</li></ol></nav>
+    <h1 class="tete__titre" data-reveal="lignes">Compétences</h1>
+    <p class="tete__chapeau">Les trois compétences du parcours DACS qui montent au niveau 3, Réaliser, Administrer et Collaborer, reliées aux réalisations qui les prouvent. Chaque coche mène à la réalisation concernée.</p>
+  </div>
+</header>
+<section class="bloc" id="c1" aria-labelledby="t-c1">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-c1">C1 Réaliser</h2>
+    <div>
+      <div class="prose"><p class="chapeau">Niveau 3&nbsp;: adapter des applications sur un ensemble de supports.</p></div>
+      <div class="tableau-defile" tabindex="0" role="region" aria-label="Compétence C1 Réaliser&nbsp;: apprentissages critiques et réalisations">
+        <table class="tableau tableau--moyen matrice"><caption class="visuellement-cache">Compétence C1 Réaliser&nbsp;: apprentissages critiques et réalisations</caption><thead><tr><th scope="col">Apprentissage critique</th><th scope="col">SAÉ G3</th><th scope="col">Homelab</th><th scope="col">Stage</th><th scope="col">SAÉ Crypto</th></tr></thead><tbody><tr><th scope="row"><abbr class="ac" title="Choisir et implémenter les architectures adaptées">AC31.01</abbr><span class="intitule">Choisir et implémenter les architectures adaptées</span></th><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/stage-anetsys.html" aria-label="Stage&nbsp;: choix techniques et modélisation UML" title="choix techniques et modélisation UML">✓</a></td><td><span class="visuellement-cache">non</span></td></tr><tr><th scope="row"><abbr class="ac" title="Faire évoluer une application existante">AC31.02</abbr><span class="intitule">Faire évoluer une application existante</span></th><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/stage-anetsys.html" aria-label="Stage&nbsp;: reprise de ReqCore et ajout du matching" title="reprise de ReqCore et ajout du matching">✓</a></td><td><a href="realisations/sae-crypto.html" aria-label="SAÉ Crypto&nbsp;: évolution de l’application d’enchères" title="évolution de l’application d’enchères">✓</a></td></tr><tr><th scope="row"><abbr class="ac" title="Intégrer des solutions dans un environnement de production">AC31.03</abbr><span class="intitule">Intégrer des solutions dans un environnement de production</span></th><td><a href="realisations/sae-g3-sso.html" aria-label="SAÉ G3&nbsp;: livraisons v1 à v7 sur le serveur de test" title="livraisons v1 à v7 sur le serveur de test">✓</a></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/stage-anetsys.html" aria-label="Stage&nbsp;: application mise en service" title="application mise en service">✓</a></td><td><span class="visuellement-cache">non</span></td></tr></tbody></table>
+      </div>
+      <p class="ce-ligne">Composantes essentielles&nbsp;: <abbr class="ac" title="en respectant les besoins décrits par le client">CE1.01</abbr> <abbr class="ac" title="en appliquant les principes algorithmiques">CE1.03</abbr> <abbr class="ac" title="en choisissant les ressources techniques appropriées">CE1.06</abbr> (stage, SAÉ Crypto)</p>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="c3" aria-labelledby="t-c3">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-c3">C3 Administrer</h2>
+    <div>
+      <div class="prose"><p class="chapeau">Niveau 3&nbsp;: faire évoluer et maintenir un système informatique communicant en conditions opérationnelles. C’est la compétence que j’ai le plus travaillée au S5.</p></div>
+      <div class="tableau-defile" tabindex="0" role="region" aria-label="Compétence C3 Administrer&nbsp;: apprentissages critiques et réalisations">
+        <table class="tableau tableau--moyen matrice"><caption class="visuellement-cache">Compétence C3 Administrer&nbsp;: apprentissages critiques et réalisations</caption><thead><tr><th scope="col">Apprentissage critique</th><th scope="col">SAÉ G3</th><th scope="col">Homelab</th><th scope="col">Stage</th><th scope="col">SAÉ Crypto</th></tr></thead><tbody><tr><th scope="row"><abbr class="ac" title="Créer des processus de traitement automatisé">AC33.01</abbr><span class="intitule">Créer des processus de traitement automatisé</span></th><td><a href="realisations/sae-g3-sso.html" aria-label="SAÉ G3&nbsp;: déploiement en une commande, scripts" title="déploiement en une commande, scripts">✓</a></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/sae-crypto.html" aria-label="SAÉ Crypto&nbsp;: pipeline GitLab CI" title="pipeline GitLab CI">✓</a></td></tr><tr><th scope="row"><abbr class="ac" title="Configurer un serveur et des services réseaux de manière avancée">AC33.02</abbr><span class="intitule">Configurer un serveur et des services réseaux de manière avancée</span></th><td><a href="realisations/sae-g3-sso.html" aria-label="SAÉ G3&nbsp;: douze services conteneurisés, réseaux segmentés, PKI" title="douze services conteneurisés, réseaux segmentés, PKI">✓</a></td><td><a href="realisations/homelab-proxmox.html" aria-label="Homelab&nbsp;: Proxmox VE et passthrough" title="Proxmox VE et passthrough">✓</a></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td></tr><tr><th scope="row"><abbr class="ac" title="Appliquer une politique de sécurité au niveau de l’infrastructure">AC33.03</abbr><span class="intitule">Appliquer une politique de sécurité au niveau de l’infrastructure</span></th><td><a href="realisations/sae-g3-sso.html" aria-label="SAÉ G3&nbsp;: droits par rôle, politique de mot de passe, SSO et TOTP" title="droits par rôle, politique de mot de passe, SSO et TOTP">✓</a></td><td><a href="realisations/homelab-proxmox.html" aria-label="Homelab&nbsp;: pare-feu et isolation" title="pare-feu et isolation">✓</a></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td></tr><tr><th scope="row"><abbr class="ac" title="Déployer et maintenir un réseau d’organisation en fonction de ses besoins">AC33.04</abbr><span class="intitule">Déployer et maintenir un réseau d’organisation en fonction de ses besoins</span></th><td><span class="visuellement-cache">non</span></td><td><a href="realisations/homelab-proxmox.html" aria-label="Homelab&nbsp;: nom local, IP fixe, Wake-on-LAN" title="nom local, IP fixe, Wake-on-LAN">✓</a></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td></tr></tbody></table>
+      </div>
+      <p class="ce-ligne">Composantes essentielles&nbsp;: <abbr class="ac" title="en sécurisant le système d’information">CE3.01</abbr> <abbr class="ac" title="en offrant une qualité de service optimale">CE3.02</abbr> <abbr class="ac" title="en appliquant les normes en vigueur et les bonnes pratiques architecturales et de sécurité">CE3.03</abbr> <abbr class="ac" title="en assurant la continuité d’activité">CE3.04</abbr> (SAÉ G3, homelab, SAÉ Crypto)</p>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="c6" aria-labelledby="t-c6">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-c6">C6 Collaborer</h2>
+    <div>
+      <div class="prose"><p class="chapeau">Niveau 3&nbsp;: manager une équipe informatique.</p></div>
+      <div class="tableau-defile" tabindex="0" role="region" aria-label="Compétence C6 Collaborer&nbsp;: apprentissages critiques et réalisations">
+        <table class="tableau tableau--moyen matrice"><caption class="visuellement-cache">Compétence C6 Collaborer&nbsp;: apprentissages critiques et réalisations</caption><thead><tr><th scope="col">Apprentissage critique</th><th scope="col">SAÉ G3</th><th scope="col">Homelab</th><th scope="col">Stage</th><th scope="col">SAÉ Crypto</th></tr></thead><tbody><tr><th scope="row"><abbr class="ac" title="Accompagner le management de projet informatique">AC36.04</abbr><span class="intitule">Accompagner le management de projet informatique</span></th><td><a href="realisations/sae-g3-sso.html" aria-label="SAÉ G3&nbsp;: journal, registre des décisions, backlog, versions taguées" title="journal, registre des décisions, backlog, versions taguées">✓</a></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td></tr></tbody></table>
+      </div>
+      <p class="ce-ligne">Composantes essentielles&nbsp;: <abbr class="ac" title="en inscrivant sa démarche au sein d’une équipe pluridisciplinaire">CE6.01</abbr> <abbr class="ac" title="en développant une communication efficace et collaborative">CE6.04</abbr> (SAÉ G3, SAÉ Crypto)</p>
+      <div class="prose" style="margin-top:1.5rem"><p>À renforcer&nbsp;: la conduite du changement <abbr class="ac" title="Guider la conduite du changement informatique au sein d’une organisation">AC36.03</abbr> et ma participation régulière au travail d’équipe, car je n’ai pas été assez actif au début de la SAÉ G3.</p></div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="n2" aria-labelledby="t-n2">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-n2">Niveau 2, en BUT2</h2>
+    <div>
+      <div class="prose"><p class="chapeau">Les réalisations du S4 développent aussi des apprentissages critiques de niveau 2.</p></div>
+      <div class="tableau-defile" tabindex="0" role="region" aria-label="Apprentissages critiques de niveau 2 et réalisations">
+        <table class="tableau tableau--moyen matrice"><caption class="visuellement-cache">Apprentissages critiques de niveau 2 et réalisations</caption><thead><tr><th scope="col">Apprentissage critique</th><th scope="col">SAÉ G3</th><th scope="col">Homelab</th><th scope="col">Stage</th><th scope="col">SAÉ Crypto</th></tr></thead><tbody><tr><th scope="row"><abbr class="ac" title="Comprendre les enjeux et moyens de sécurisation des données et du code">AC22.03</abbr><span class="intitule">Comprendre les enjeux et moyens de sécurisation des données et du code</span></th><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/sae-crypto.html" aria-label="SAÉ Crypto&nbsp;: vérification du chiffré du gagnant" title="vérification du chiffré du gagnant">✓</a></td></tr><tr><th scope="row"><abbr class="ac" title="Concevoir et développer des applications communicantes">AC23.01</abbr><span class="intitule">Concevoir et développer des applications communicantes</span></th><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/sae-crypto.html" aria-label="SAÉ Crypto&nbsp;: application client-serveur-autorité" title="application client-serveur-autorité">✓</a></td></tr><tr><th scope="row"><abbr class="ac" title="Rendre compte de son activité professionnelle">AC26.04</abbr><span class="intitule">Rendre compte de son activité professionnelle</span></th><td><span class="visuellement-cache">non</span></td><td><span class="visuellement-cache">non</span></td><td><a href="realisations/stage-anetsys.html" aria-label="Stage&nbsp;: présentations de l’avancement au dirigeant" title="présentations de l’avancement au dirigeant">✓</a></td><td><span class="visuellement-cache">non</span></td></tr></tbody></table>
+      </div>
+      <p class="ce-ligne">Autres composantes essentielles&nbsp;: <abbr class="ac" title="en respectant les réglementations sur la vie privée et la protection des données personnelles">CE4.01</abbr> protection des données des candidats pendant le stage, <abbr class="ac" title="en respectant les enjeux économiques, sociétaux et écologiques de l’utilisation du stockage de données">CE4.02</abbr> réemploi du matériel pour le homelab.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Me contacter</h2>
+    <p class="pied__intro">Pour une alternance, une poursuite d’études ou une question sur un projet.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">Voir mon CV<span class="visuellement-cache"> (PDF, nouvel onglet)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Revenir en haut de la page">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

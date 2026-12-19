@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of my work experience | Eden Lorenzo</title>
+<meta name="description" content="Analysis of my internship at ANETSYS: four work situations, the knowledge, know-how and soft skills involved, and two lessons.">
+<link rel="alternate" hreflang="fr" href="https://eden-lorenzo.github.io/stage/analyse.html">
+<link rel="alternate" hreflang="en" href="https://eden-lorenzo.github.io/en/stage/analyse.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262c30'/%3E%3Crect x='7' y='20' width='18' height='4' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/vendor/lenis.css">
+<link rel="stylesheet" href="../../assets/css/charte.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+<script>
+  (function () {
+    var d = document.documentElement, o = null;
+    var chemin = function (u) { return String(u).replace(/[?#].*$/, '').replace(/index\.html$/, ''); };
+    try {
+      o = JSON.parse(sessionStorage.getItem('langue-position') || 'null');
+      sessionStorage.removeItem('langue-position');
+    } catch (e) { o = null; }
+    if (o && o.pos && Date.now() - o.t < 10000 && chemin(o.cible) === chemin(location.href)) {
+      window.langueArrivee = o.pos;
+      d.classList.add('langue-arrivee');
+      setTimeout(function () { d.classList.remove('langue-arrivee'); }, 1500);
+    }
+  })();
+</script>
+
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Skip to content</a>
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a class="entete__nom" href="../">Eden Lorenzo</a>
+    <button class="entete__menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale" data-ouvrir="Menu" data-fermer="Close">Menu</button>
+    <nav id="nav-principale" class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../a-propos.html">About</a></li>
+        <li><a href="../parcours.html">Background &amp; CV</a></li>
+        <li><a href="../realisations/">Projects</a></li>
+        <li><a href="../stage/analyse.html" aria-current="page">Internship</a></li>
+        <li><a href="../competences.html">Skills</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a class="nav__langue" href="../../stage/analyse.html" hreflang="fr" lang="fr" aria-label="Version française de cette page">FR</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<header class="tete" data-theme="sombre">
+  <div class="conteneur">
+    <nav class="ariane" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Internship</li></ol></nav>
+    <p class="tete__meta"><span class="semestre">Second-year internship</span> <span class="mono">July → August 2026</span></p>
+    <h1 class="tete__titre" data-reveal="lignes">Analysis of my work experience</h1>
+    <p class="tete__chapeau">What my internship at ANETSYS taught me about the job, beyond technique, compared with a classmate’s experience.</p>
+  </div>
+</header>
+<section class="bloc" id="depart" aria-labelledby="t-depart">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-depart">Starting point</h2>
+    <div>
+      <div class="prose">
+        <p>From July to August 2026, I did my second-year internship at ANETSYS, a cybersecurity and IT consulting company in Bezannes, near Reims, as an “AI developer”. My main assignment: take over and adapt ReqCore, an open-source applicant tracking system, to modernise the company’s recruitment process. Audit of the existing code (Nuxt 4, PostgreSQL, MinIO, Docker), import of the candidate pool, development of AI matching, then going live.</p>
+        <p>This analysis draws on my own experience and on discussions in pairs with <strong>a classmate doing IT support in a managed services company</strong>. Despite two very different assignments, a development project carried out alone over several weeks on one side and short tickets handled as a team on the other, we identified four work situations we had in common.</p>
+        <p><a href="../realisations/stage-anetsys.html">See the technical details of the assignment</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="situations" aria-labelledby="t-situations">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-situations">Four work situations</h2>
+    <div>
+<article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 1</span>Fitting into an imposed work environment</h3>
+        <div class="prose"><p>Every newcomer has to learn the software that is part of how the company works and comply with limited access rights. My classmate had to learn her company’s ticketing tool and phone system. On my side, I worked on a Windows machine without administrator rights: every installation or update, including Docker and my code editor, required the person in charge of the infrastructure to step in.</p></div>
+        <dl class="savoirs">
+          <div><dt>Knowledge</dt><dd>how an information system works, rights management</dd></div>
+          <div><dt>Know-how</dt><dd>learning a tool quickly, making a clear access request</dd></div>
+          <div><dt>Soft skills</dt><dd>adaptability, patience, respect for security rules</dd></div>
+        </dl>
+      </article><article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 2</span>Solving technical problems</h3>
+        <div class="prose"><p>For me, it meant understanding a stack I did not know, fixing bugs and making sure no addition broke what already existed: after each change, I reran all the tests, mine and those already written. When a bug appeared, I looked at the changes made just before, even rolling back to an earlier commit. For my classmate, it meant handling clients’ recurring requests: password resets, granting read or write rights, creating profiles, managing mailing lists.</p></div>
+        <dl class="savoirs">
+          <div><dt>Knowledge</dt><dd>web frameworks, databases, Git, account administration tools</dd></div>
+          <div><dt>Know-how</dt><dd>diagnosis, regression tests, feature branches, ticket tracking</dd></div>
+          <div><dt>Soft skills</dt><dd>rigour, perseverance</dd></div>
+        </dl>
+      </article><article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 3</span>Reporting to management</h3>
+        <div class="prose"><p>I prepared progress presentations for my internship supervisor, the head of the company. This takes time away from development, but it is what brings feedback and decisions. After a first presentation based on a diagram comparing the existing process and the options considered, I found out that redirecting candidates from Indeed to ReqCore required sponsoring every job ad, €150 to €300 per ad per month (public rate). I reported it, and we decided to refocus the project on the tool alone. At my classmate’s company, a ticket is only closed after a manager approves it and the client confirms.</p></div>
+        <dl class="savoirs">
+          <div><dt>Knowledge</dt><dd>costing, modelling a process</dd></div>
+          <div><dt>Know-how</dt><dd>summarising and presenting progress</dd></div>
+          <div><dt>Soft skills</dt><dd>transparency, accepting criticism</dd></div>
+        </dl>
+      </article><article class="situation">
+        <h3 class="situation__titre"><span class="num">Situation 4</span>Depending on others and handling waiting</h3>
+        <div class="prose"><p>At my classmate’s company, machines blocked by the threat detection tool could only be put back into service by her managers, and some repairs depended on busy technicians while the client grew impatient. She first explained the problem to her colleagues, then went to report the ticket to her manager, while negotiating a deadline with the client. On my side, answers about the matching criteria settings or the infrastructure could take time: I learned to ask my questions early, to move on to other tasks while waiting, and to keep track of everything (Kanban board, Git), since nobody else followed the project day to day. Alone on an unknown stack, I also had to make trade-offs, such as dropping a first solution based on external services that was not cost-effective.</p></div>
+        <dl class="savoirs">
+          <div><dt>Knowledge</dt><dd>an organisation’s decision and approval channels</dd></div>
+          <div><dt>Know-how</dt><dd>asking questions early, working on another task, tracking everything</dd></div>
+          <div><dt>Soft skills</dt><dd>autonomy, proactivity, diplomacy, stress management</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="resume" aria-labelledby="t-resume">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-resume">Summary</h2>
+    <div>
+      <figure class="trace">
+        <div class="tableau-defile" tabindex="0" role="region" aria-label="Table of work situations">
+        <table class="tableau tableau--large tableau--empile">
+          <thead><tr><th scope="col">Work situation</th><th scope="col">Knowledge</th><th scope="col">Know-how</th><th scope="col">Soft skills</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Fitting into an imposed environment</th><td data-label="Knowledge:">how an information system works, rights management</td><td data-label="Know-how:">learning a tool quickly, clear access requests</td><td data-label="Soft skills:">adaptability, patience, respect for security rules</td></tr>
+            <tr><th scope="row">2. Solving technical problems</th><td data-label="Knowledge:">web frameworks, databases, Git, account administration</td><td data-label="Know-how:">diagnosis, regression tests, branches, ticket tracking</td><td data-label="Soft skills:">rigour, perseverance</td></tr>
+            <tr><th scope="row">3. Reporting to management</th><td data-label="Knowledge:">costing, modelling</td><td data-label="Know-how:">summarising and presenting progress</td><td data-label="Soft skills:">transparency, accepting criticism</td></tr>
+            <tr><th scope="row">4. Depending on others, handling waiting</th><td data-label="Knowledge:">decision and approval channels</td><td data-label="Know-how:">early questions, parallel work, traceability</td><td data-label="Soft skills:">autonomy, proactivity, diplomacy, stress management</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption class="trace__legende"><p class="trace__titre">The four situations, crossed with what they call on</p><p>Being a computer scientist is not only about technique: fitting in, reporting and working with others matter as much as coding.</p><p class="trace__preuve">What it shows: <abbr class="ac" title="Report on one’s professional activity">AC26.04</abbr></p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="bloc bloc--panneau" id="apprentissages" aria-labelledby="t-apprentissages">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-apprentissages">Two lessons</h2>
+    <div>
+      <div class="prose">
+        <h3>Understand your environment before acting</h3>
+        <p>At the start of the internship, auditing ReqCore took me a long time: the base project contained duplicated code and unnecessary dependencies, and each build took several minutes, which taught me to group my changes before testing. Before changing anything, you need to understand how the code is organised and learn about the languages and technologies used, whether the project is inherited or imposed. This matters to me: I will often have to take over existing projects, and in cybersecurity, auditing a system first requires understanding how it works.</p>
+        <h3>Organise privileges without slowing work down</h3>
+        <p>The principle of least privilege is essential: the tool that blocked machines at my classmate’s company really protects against malware. But when only one or two people hold the rights, the whole chain slows down: I waited for someone to step in at every Docker update, and my classmate’s client was left without a computer. Security and smooth work have to be balanced, by planning the rights a position needs from day one, relying on a list of approved software and delegating limited rights to several authorised people.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc" id="lien" aria-labelledby="t-lien">
+  <div class="conteneur bloc__grille">
+    <h2 class="bloc__titre" id="t-lien">Link with my plan</h2>
+    <div>
+      <div class="prose">
+        <p>I want to pursue further studies in cybersecurity and infrastructure. I will have to design access policies, and this internship showed me that security which blocks work often ends up being bypassed. The two lessons I keep, understanding the environment before acting and organising privileges without slowing work down, will directly serve me in my further studies and my future job.</p>
+      </div>
+      <div class="traces" style="margin-top:2.5rem">
+        <figure class="trace">
+          <div class="schema">
+  <div class="schema__etage"><div class="noeud">Browser</div></div>
+  <div class="schema__etage"><div class="noeud noeud--cle">Nuxt 4 application<small>user interfaces and API</small></div></div>
+  <div class="schema__etage">
+    <div class="noeud">PostgreSQL<small>database</small></div>
+    <div class="noeud">File storage<small>S3-compatible (MinIO)</small></div>
+    <div class="noeud noeud--externe">Generative AI API<small>application scoring</small></div>
+  </div>
+  <p class="schema__legende"><span class="cle">part I developed</span><span class="pointille">external service</span></p>
+</div>
+          <figcaption class="trace__legende"><p class="trace__titre">Reminder: ReqCore’s architecture, generic version</p></figcaption>
+        </figure>
+        <figure class="trace">
+          <div class="schema">
+  <ol class="flux">
+    <li><div class="noeud">Job offer</div></li>
+    <li><div class="noeud noeud--cle">Settings per offer<small>model, relevance threshold, weighted criteria</small></div></li>
+    <li><div class="noeud">Scoring of the whole candidate pool</div></li>
+    <li><div class="noeud">Ranking</div></li>
+    <li><div class="noeud noeud--cle">Highlighting<small>of candidates who actually applied</small></div></li>
+  </ol>
+</div>
+          <figcaption class="trace__legende"><p class="trace__titre">Reminder: how the matching I developed works</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied" data-theme="sombre" aria-labelledby="titre-contact">
+  <div class="conteneur">
+    <h2 class="pied__titre" id="titre-contact">Get in touch</h2>
+    <p class="pied__intro">For a work-study position, further studies or a question about a project.</p>
+    <a class="pied__mail" href="mailto:eden.lorenzo.pro@gmail.com">eden.lorenzo.pro@gmail.com</a>
+    <ul class="pied__liens">
+      <li><a class="btn btn--contour" href="https://www.linkedin.com/in/eden-lorenzo-897b47165" rel="me noopener">LinkedIn</a></li>
+      <li><a class="btn btn--contour" href="https://github.com/eden-lorenzo" rel="me noopener">GitHub</a></li>
+      <li><a class="btn btn--contour" href="../../CV_Eden_Lorenzo.pdf" target="_blank" rel="noopener">View my CV<span class="visuellement-cache"> (PDF, opens in a new tab)</span></a></li>
+    </ul>
+    <div class="pied__bas">
+      <p>© 2026 Eden Lorenzo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="retour-haut" type="button" aria-label="Back to top">
+  <svg class="retour-haut__anneau" viewBox="0 0 60 60" aria-hidden="true"><circle class="retour-haut__fond" cx="30" cy="30" r="26"/><circle class="retour-haut__progres" cx="30" cy="30" r="26"/></svg>
+  <svg class="retour-haut__fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/vendor/SplitText.min.js"></script>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
